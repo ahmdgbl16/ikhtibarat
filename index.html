@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0, user-scalable=yes, viewport-fit=cover">
-<title>اختبارات الرياضيات والعلوم - أ. أحمد أبو جبل</title>
+<title>اختبارات العلوم - أ. أحمد أبو جبل</title>
 <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800;900&display=swap" rel="stylesheet">
 <style>
 :root{--ink:#2b1810;--brown:#4a2e1b;--gold:#8c6d3b;--gold-soft:#c4a97d;--paper:#fcf8f0;--cream:#f7f1e5;--muted:#7a5828;--red:#dc2626;--green:#15803d}
@@ -116,375 +116,19 @@ h1{font-size:clamp(15px,4.2vw,20px);font-weight:900;line-height:1.35}
 }
 </style>
 <script>
-/* ملكية: إعداد المعلم أحمد فتحي أبو جبل — اختبارات الرياضيات والعلوم، النسخ الرسمية على نطاقاته المعتمدة فقط */
+/* ملكية: إعداد المعلم أحمد فتحي أبو جبل — اختبارات العلوم، النسخ الرسمية على نطاقاته المعتمدة فقط */
 (function(){var ok=['ahmdgbl16.github.io','ahmedgabal.com','www.ahmedgabal.com','localhost','127.0.0.1',''];var h=location.hostname,p=location.protocol;if(p==='capacitor:'||p==='ionic:'||p==='file:'||ok.indexOf(h)>-1)return;document.documentElement.style.display='none';document.addEventListener('DOMContentLoaded',function(){document.body.innerHTML='<div dir="rtl" style="font-family:sans-serif;text-align:center;padding:60px 24px;font-size:22px;line-height:2">هذا التطبيق ملك للمعلم أحمد فتحي أبو جبل<br>وهذه نسخة غير مصرح بها لا تعمل خارج المواقع الرسمية</div>';document.documentElement.style.display='block';});})();
 </script>
 </head>
 <body>
 <div class="hub no-print hf">
-  <h1>اختبارات الرياضيات والعلوم</h1>
-  <p>ثلاثة اختبارات في ملف واحد · تصحيح تلقائي فوري</p>
+  <h1>اختبارات العلوم</h1>
+  <p>اختباران في ملف واحد · تصحيح تلقائي فوري</p>
   <div class="hub-nav">
-    <a href="#quiz-khawas">١ · خواص الضرب</a>
+    <a href="#quiz-khalaya">١ · الخلية والوراثة</a>
     <a href="#quiz-ulum">٢ · تعريفات العلوم</a>
-    <a href="#quiz-khalaya">٣ · الخلية والوراثة</a>
     <button class="btn hf" onclick="printAll()">📄 تصدير الكل PDF</button>
   </div>
-</div>
-<div class="quiz" id="quiz-khawas">
-<div class="toolbar no-print">
-  <button class="btn alt hf" onclick="resetQuiz('quiz-khawas')">↺ إعادة التعيين</button>
-  <button class="btn hf" onclick="printQuiz('quiz-khawas')">📄 تصدير PDF</button>
-  <div class="score" id="score-quiz-khawas">الدرجة: ٠ / ١٢</div>
-</div>
-<div class="pages">
-
-<!-- ==================== الصفحة ١ ==================== -->
-<section class="page">
-  <i class="corner c-tl"></i><i class="corner c-tr"></i><i class="corner c-bl"></i><i class="corner c-br"></i>
-  <header>
-    <div class="ribbon hf">بِإِشْرَافِ الْمُعَلِّمِ: أَحْمَد أَبُو جَبَل</div>
-    <h1 class="hf">خواص الضرب والمفاهيم الأساسية</h1>
-    <p class="sub">تصحيح تلقائي فوري</p>
-  </header>
-  <div class="idline"><span>الاسم:</span><span>الصف:</span><span>التاريخ:</span></div>
-
-  <div class="skill">
-    <h3 class="hf"><span class="ic">١</span> أكمل الفراغات باختيار الإجابة الصحيحة</h3>
-
-    <div class="q" data-ans="صفر" data-pts="1">
-      <span class="q-num">١</span>
-      <span class="q-txt">ناتج ضرب صفر في عدد = ........</span>
-      <div class="opts">
-        <label><input type="radio" name="kw-q1" value="واحد"> واحد</label>
-        <label><input type="radio" name="kw-q1" value="صفر"> صفر</label>
-        <label><input type="radio" name="kw-q1" value="العدد نفسه"> العدد نفسه</label>
-      </div>
-      <div class="feedback"></div>
-    </div>
-
-    <div class="q" data-ans="العدد نفسه" data-pts="1">
-      <span class="q-num">٢</span>
-      <span class="q-txt">ناتج ضرب واحد في عدد = ........</span>
-      <div class="opts">
-        <label><input type="radio" name="kw-q2" value="صفر"> صفر</label>
-        <label><input type="radio" name="kw-q2" value="واحد"> واحد</label>
-        <label><input type="radio" name="kw-q2" value="العدد نفسه"> العدد نفسه</label>
-      </div>
-      <div class="feedback"></div>
-    </div>
-
-    <div class="q" data-ans="٠ أو ٥" data-pts="1">
-      <span class="q-num">٣</span>
-      <span class="q-txt">آحاد ناتج ضرب عدد في ٥ دائمًا ........</span>
-      <div class="opts">
-        <label><input type="radio" name="kw-q3" value="٠ أو ٥"> ٠ أو ٥</label>
-        <label><input type="radio" name="kw-q3" value="زوجي فقط"> زوجي فقط</label>
-        <label><input type="radio" name="kw-q3" value="فردي فقط"> فردي فقط</label>
-      </div>
-      <div class="feedback"></div>
-    </div>
-
-    <div class="q" data-ans="الضرب" data-pts="1">
-      <span class="q-num">٤</span>
-      <span class="q-txt">عملية تجري على عددين وتمثل جمعًا متكررًا تسمى ........</span>
-      <div class="opts">
-        <label><input type="radio" name="kw-q4" value="الجمع"> الجمع</label>
-        <label><input type="radio" name="kw-q4" value="الضرب"> الضرب</label>
-        <label><input type="radio" name="kw-q4" value="الطرح"> الطرح</label>
-      </div>
-      <div class="feedback"></div>
-    </div>
-
-    <div class="q" data-ans="جملة الضرب" data-pts="1">
-      <span class="q-num">٥</span>
-      <span class="q-txt">٧ × ٥ = ٣٥ تُسمى ........</span>
-      <div class="opts">
-        <label><input type="radio" name="kw-q5" value="جملة الضرب"> جملة الضرب</label>
-        <label><input type="radio" name="kw-q5" value="ناتج الجمع"> ناتج الجمع</label>
-        <label><input type="radio" name="kw-q5" value="معادلة"> معادلة</label>
-      </div>
-      <div class="feedback"></div>
-    </div>
-
-    <div class="q" data-ans="الشبكات" data-pts="1">
-      <span class="q-num">٦</span>
-      <span class="q-txt">ترتيب الأشياء في صفوف متساوية وأعمدة متساوية يسمى ........</span>
-      <div class="opts">
-        <label><input type="radio" name="kw-q6" value="الصفوف"> الصفوف</label>
-        <label><input type="radio" name="kw-q6" value="الشبكات"> الشبكات</label>
-        <label><input type="radio" name="kw-q6" value="المجموعات"> المجموعات</label>
-      </div>
-      <div class="feedback"></div>
-    </div>
-
-  </div>
-
-  <div class="spacer"></div>
-  <div class="foot"><span>إعداد: أ. أحمد أبو جبل</span><span>مادة الرياضيات</span><span>صفحة ١ من ٢</span></div>
-</section>
-
-<!-- ==================== الصفحة ٢ ==================== -->
-<section class="page">
-  <i class="corner c-tl"></i><i class="corner c-tr"></i><i class="corner c-bl"></i><i class="corner c-br"></i>
-  <header>
-    <div class="ribbon hf">بِإِشْرَافِ الْمُعَلِّمِ: أَحْمَد أَبُو جَبَل</div>
-    <h1 class="hf">خواص الضرب (تابع)</h1>
-    <p class="sub">خاصية الإبدال · التجميع · العنصر المحايد · الضرب في صفر</p>
-  </header>
-
-  <div class="skill">
-    <h3 class="hf"><span class="ic">٢</span> أكمل الفراغات واختَر الخاصية الصحيحة</h3>
-
-    <div class="q" data-ans="عوامل" data-pts="1">
-      <span class="q-num">٧</span>
-      <span class="q-txt">الأعداد التي يتم ضربها تسمى ........</span>
-      <div class="opts">
-        <label><input type="radio" name="kw-q7" value="نواتج"> نواتج</label>
-        <label><input type="radio" name="kw-q7" value="عوامل"> عوامل</label>
-        <label><input type="radio" name="kw-q7" value="مقسومات"> مقسومات</label>
-      </div>
-      <div class="feedback"></div>
-    </div>
-
-    <div class="q" data-ans="ناتج الضرب" data-pts="1">
-      <span class="q-num">٨</span>
-      <span class="q-txt">العدد الناتج من ضرب العوامل يسمى ........</span>
-      <div class="opts">
-        <label><input type="radio" name="kw-q8" value="العامل"> العامل</label>
-        <label><input type="radio" name="kw-q8" value="ناتج الضرب"> ناتج الضرب</label>
-        <label><input type="radio" name="kw-q8" value="المضروب"> المضروب</label>
-      </div>
-      <div class="feedback"></div>
-    </div>
-
-    <div class="q" data-ans="خاصية الإبدال" data-pts="1">
-      <span class="q-num">٩</span>
-      <span class="q-txt">تغيير ترتيب الأعداد المضروبة لا يغيّر ناتج الضرب ← تُسمى ........</span>
-      <div class="opts">
-        <label><input type="radio" name="kw-q9" value="خاصية الإبدال"> خاصية الإبدال</label>
-        <label><input type="radio" name="kw-q9" value="خاصية التجميع"> خاصية التجميع</label>
-        <label><input type="radio" name="kw-q9" value="خاصية التوزيع"> خاصية التوزيع</label>
-      </div>
-      <div class="feedback"></div>
-    </div>
-
-    <div class="q" data-ans="خاصية التجميع" data-pts="1">
-      <span class="q-num">١٠</span>
-      <span class="q-txt">تجميع ضرب العوامل لا يغيّر ناتج الضرب ← تُسمى ........</span>
-      <div class="opts">
-        <label><input type="radio" name="kw-q10" value="خاصية الإبدال"> خاصية الإبدال</label>
-        <label><input type="radio" name="kw-q10" value="خاصية التجميع"> خاصية التجميع</label>
-        <label><input type="radio" name="kw-q10" value="خاصية العنصر المحايد"> خاصية العنصر المحايد</label>
-      </div>
-      <div class="feedback"></div>
-    </div>
-
-    <div class="q" data-ans="خاصية الضرب في صفر" data-pts="1">
-      <span class="q-num">١١</span>
-      <span class="q-txt">عند ضرب أي عدد في صفر يكون الناتج صفر ← تُسمى ........</span>
-      <div class="opts">
-        <label><input type="radio" name="kw-q11" value="خاصية العنصر المحايد الضربي"> خاصية العنصر المحايد الضربي</label>
-        <label><input type="radio" name="kw-q11" value="خاصية الضرب في صفر"> خاصية الضرب في صفر</label>
-        <label><input type="radio" name="kw-q11" value="خاصية الإبدال"> خاصية الإبدال</label>
-      </div>
-      <div class="feedback"></div>
-    </div>
-
-    <div class="q" data-ans="خاصية العنصر المحايد الضربي" data-pts="1">
-      <span class="q-num">١٢</span>
-      <span class="q-txt">تُسمى خاصية ضرب العدد في ١ ........</span>
-      <div class="opts">
-        <label><input type="radio" name="kw-q12" value="خاصية الضرب في صفر"> خاصية الضرب في صفر</label>
-        <label><input type="radio" name="kw-q12" value="خاصية العنصر المحايد الضربي"> خاصية العنصر المحايد الضربي</label>
-        <label><input type="radio" name="kw-q12" value="خاصية الإبدال"> خاصية الإبدال</label>
-      </div>
-      <div class="feedback"></div>
-    </div>
-  </div>
-
-  <div class="note">💡 اختر الإجابة فيظهر التصحيح فورًا: أخضر = صحيحة · أحمر = خاطئة مع الإجابة الصحيحة</div>
-  <div class="spacer"></div>
-  <div class="foot"><span>إعداد: أ. أحمد أبو جبل</span><span>مادة الرياضيات</span><span>صفحة ٢ من ٢</span></div>
-</section>
-</div>
-</div>
-<div class="quiz" id="quiz-ulum">
-<div class="toolbar no-print">
-  <button class="btn alt hf" onclick="resetQuiz('quiz-ulum')">↺ إعادة التعيين</button>
-  <button class="btn hf" onclick="printQuiz('quiz-ulum')">📄 تصدير PDF</button>
-  <div class="score" id="score-quiz-ulum">الدرجة: ٠ / ١٢</div>
-</div>
-<div class="pages">
-
-<!-- الصفحة ١ -->
-<section class="page">
-  <i class="corner c-tl"></i><i class="corner c-tr"></i><i class="corner c-bl"></i><i class="corner c-br"></i>
-  <header>
-    <div class="ribbon hf">بِإِشْرَافِ الْمُعَلِّمِ: أَحْمَد أَبُو جَبَل</div>
-    <h1 class="hf">تعريفات العلوم (مختصرة)</h1>
-    <p class="sub">كل تعريف سطر واحد فقط · تصحيح تلقائي فوري</p>
-  </header>
-  <div class="idline"><span>الاسم: خالد فهد الهويدي</span><span>الصف: الثاني المتوسط</span><span>التاريخ:</span></div>
-
-  <div class="skill">
-    <h3 class="hf"><span class="ic">١</span> اختر التعريف الصحيح</h3>
-
-    <div class="q" data-ans="وحدات وراثية تحمل الصفات من الآباء إلى الأبناء" data-pts="1">
-      <span class="q-num">١</span>
-      <span class="q-txt">الجينات هي:</span>
-      <div class="opts">
-        <label><input type="radio" name="ul-q1" value="وحدات وراثية تحمل الصفات من الآباء إلى الأبناء"> وحدات وراثية تحمل الصفات من الآباء إلى الأبناء</label>
-        <label><input type="radio" name="ul-q1" value="خلايا الدم الحمراء"> خلايا الدم الحمراء</label>
-        <label><input type="radio" name="ul-q1" value="أعضاء الهضم"> أعضاء الهضم</label>
-      </div>
-      <div class="feedback"></div>
-    </div>
-
-    <div class="q" data-ans="وحدة البناء والوظيفة في الكائنات الحية" data-pts="1">
-      <span class="q-num">٢</span>
-      <span class="q-txt">الخلية هي:</span>
-      <div class="opts">
-        <label><input type="radio" name="ul-q2" value="وحدة البناء والوظيفة في الكائنات الحية"> وحدة البناء والوظيفة في الكائنات الحية</label>
-        <label><input type="radio" name="ul-q2" value="جزء من العظم"> جزء من العظم</label>
-        <label><input type="radio" name="ul-q2" value="نوع من البكتيريا"> نوع من البكتيريا</label>
-      </div>
-      <div class="feedback"></div>
-    </div>
-
-    <div class="q" data-ans="المادة الوراثية داخل نواة الخلية" data-pts="1">
-      <span class="q-num">٣</span>
-      <span class="q-txt">DNA هو:</span>
-      <div class="opts">
-        <label><input type="radio" name="ul-q3" value="المادة الوراثية داخل نواة الخلية"> المادة الوراثية داخل نواة الخلية</label>
-        <label><input type="radio" name="ul-q3" value="نوع من الفيتامينات"> نوع من الفيتامينات</label>
-        <label><input type="radio" name="ul-q3" value="سائل في الدم"> سائل في الدم</label>
-      </div>
-      <div class="feedback"></div>
-    </div>
-
-    <div class="q" data-ans="انتقال الصفات الوراثية من جيل إلى آخر" data-pts="1">
-      <span class="q-num">٤</span>
-      <span class="q-txt">الوراثة هي:</span>
-      <div class="opts">
-        <label><input type="radio" name="ul-q4" value="انتقال الصفات الوراثية من جيل إلى آخر"> انتقال الصفات الوراثية من جيل إلى آخر</label>
-        <label><input type="radio" name="ul-q4" value="عملية التنفس"> عملية التنفس</label>
-        <label><input type="radio" name="ul-q4" value="حركة النبات"> حركة النبات</label>
-      </div>
-      <div class="feedback"></div>
-    </div>
-
-    <div class="q" data-ans="صفة تظهر حتى لو وُجدت نسخة واحدة من الجين" data-pts="1">
-      <span class="q-num">٥</span>
-      <span class="q-txt">الصفة السائدة هي:</span>
-      <div class="opts">
-        <label><input type="radio" name="ul-q5" value="صفة تظهر حتى لو وُجدت نسخة واحدة من الجين"> صفة تظهر حتى لو وُجدت نسخة واحدة من الجين</label>
-        <label><input type="radio" name="ul-q5" value="صفة تختفي دائمًا"> صفة تختفي دائمًا</label>
-        <label><input type="radio" name="ul-q5" value="صفة غير وراثية"> صفة غير وراثية</label>
-      </div>
-      <div class="feedback"></div>
-    </div>
-
-    <div class="q" data-ans="صفة لا تظهر إلا بوجود نسختين من الجين" data-pts="1">
-      <span class="q-num">٦</span>
-      <span class="q-txt">الصفة المتنحية هي:</span>
-      <div class="opts">
-        <label><input type="radio" name="ul-q6" value="صفة لا تظهر إلا بوجود نسختين من الجين"> صفة لا تظهر إلا بوجود نسختين من الجين</label>
-        <label><input type="radio" name="ul-q6" value="صفة تظهر دائمًا"> صفة تظهر دائمًا</label>
-        <label><input type="radio" name="ul-q6" value="صفة مكتسبة"> صفة مكتسبة</label>
-      </div>
-      <div class="feedback"></div>
-    </div>
-  </div>
-
-  <div class="spacer"></div>
-  <div class="foot"><span>إعداد: أ. أحمد أبو جبل</span><span>مادة العلوم</span><span>صفحة ١ من ٢</span></div>
-</section>
-
-<!-- الصفحة ٢ -->
-<section class="page">
-  <i class="corner c-tl"></i><i class="corner c-tr"></i><i class="corner c-bl"></i><i class="corner c-br"></i>
-  <header>
-    <div class="ribbon hf">بِإِشْرَافِ الْمُعَلِّمِ: أَحْمَد أَبُو جَبَل</div>
-    <h1 class="hf">تعريفات العلوم (تابع)</h1>
-    <p class="sub">تعريفات مختصرة للحفظ السريع</p>
-  </header>
-
-  <div class="skill">
-    <h3 class="hf"><span class="ic">٢</span> أكمل التعريفات</h3>
-
-    <div class="q" data-ans="مجموعة من الخلايا المتشابهة تؤدي وظيفة واحدة" data-pts="1">
-      <span class="q-num">٧</span>
-      <span class="q-txt">النسيج هو:</span>
-      <div class="opts">
-        <label><input type="radio" name="ul-q7" value="مجموعة من الخلايا المتشابهة تؤدي وظيفة واحدة"> مجموعة من الخلايا المتشابهة تؤدي وظيفة واحدة</label>
-        <label><input type="radio" name="ul-q7" value="عضو كامل"> عضو كامل</label>
-        <label><input type="radio" name="ul-q7" value="جهاز في الجسم"> جهاز في الجسم</label>
-      </div>
-      <div class="feedback"></div>
-    </div>
-
-    <div class="q" data-ans="مجموعة أنسجة تعمل معًا لأداء وظيفة معينة" data-pts="1">
-      <span class="q-num">٨</span>
-      <span class="q-txt">العضو هو:</span>
-      <div class="opts">
-        <label><input type="radio" name="ul-q8" value="مجموعة أنسجة تعمل معًا لأداء وظيفة معينة"> مجموعة أنسجة تعمل معًا لأداء وظيفة معينة</label>
-        <label><input type="radio" name="ul-q8" value="خلية واحدة"> خلية واحدة</label>
-        <label><input type="radio" name="ul-q8" value="نوع من البكتيريا"> نوع من البكتيريا</label>
-      </div>
-      <div class="feedback"></div>
-    </div>
-
-    <div class="q" data-ans="مجموعة أعضاء تعمل معًا لأداء وظيفة كبرى" data-pts="1">
-      <span class="q-num">٩</span>
-      <span class="q-txt">الجهاز هو:</span>
-      <div class="opts">
-        <label><input type="radio" name="ul-q9" value="مجموعة أعضاء تعمل معًا لأداء وظيفة كبرى"> مجموعة أعضاء تعمل معًا لأداء وظيفة كبرى</label>
-        <label><input type="radio" name="ul-q9" value="نسيج فقط"> نسيج فقط</label>
-        <label><input type="radio" name="ul-q9" value="خلية متخصصة"> خلية متخصصة</label>
-      </div>
-      <div class="feedback"></div>
-    </div>
-
-    <div class="q" data-ans="الكائنات التي تصنع غذائها بنفسها" data-pts="1">
-      <span class="q-num">١٠</span>
-      <span class="q-txt">المنتجات هي:</span>
-      <div class="opts">
-        <label><input type="radio" name="ul-q10" value="الكائنات التي تصنع غذائها بنفسها"> الكائنات التي تصنع غذائها بنفسها</label>
-        <label><input type="radio" name="ul-q10" value="الكائنات التي تأكل غيرها"> الكائنات التي تأكل غيرها</label>
-        <label><input type="radio" name="ul-q10" value="الكائنات المحللة"> الكائنات المحللة</label>
-      </div>
-      <div class="feedback"></div>
-    </div>
-
-    <div class="q" data-ans="الكائنات التي تتغذى على كائنات أخرى" data-pts="1">
-      <span class="q-num">١١</span>
-      <span class="q-txt">المستهلكات هي:</span>
-      <div class="opts">
-        <label><input type="radio" name="ul-q11" value="الكائنات التي تتغذى على كائنات أخرى"> الكائنات التي تتغذى على كائنات أخرى</label>
-        <label><input type="radio" name="ul-q11" value="النباتات الخضراء"> النباتات الخضراء</label>
-        <label><input type="radio" name="ul-q11" value="البكتيريا المحللة"> البكتيريا المحللة</label>
-      </div>
-      <div class="feedback"></div>
-    </div>
-
-    <div class="q" data-ans="الكائنات التي تحلل بقايا الكائنات الميتة" data-pts="1">
-      <span class="q-num">١٢</span>
-      <span class="q-txt">المحللات هي:</span>
-      <div class="opts">
-        <label><input type="radio" name="ul-q12" value="الكائنات التي تحلل بقايا الكائنات الميتة"> الكائنات التي تحلل بقايا الكائنات الميتة</label>
-        <label><input type="radio" name="ul-q12" value="الحيوانات آكلة اللحوم"> الحيوانات آكلة اللحوم</label>
-        <label><input type="radio" name="ul-q12" value="النباتات الزهرية"> النباتات الزهرية</label>
-      </div>
-      <div class="feedback"></div>
-    </div>
-  </div>
-
-  <div class="note">💡 كل تعريف سطر واحد فقط · اختر الإجابة فيظهر التصحيح فورًا</div>
-  <div class="spacer"></div>
-  <div class="foot"><span>إعداد: أ. أحمد أبو جبل</span><span>مادة العلوم</span><span>صفحة ٢ من ٢</span></div>
-</section>
-</div>
 </div>
 <div class="quiz" id="quiz-khalaya">
 <div class="toolbar no-print">
@@ -1169,7 +813,184 @@ h1{font-size:clamp(15px,4.2vw,20px);font-weight:900;line-height:1.35}
 </section>
 </div></div>
 </div>
-<script>const _0x3b8c58=_0x1225;(function(_0x30236b,_0x1c069e){const _0x193435=_0x1225,_0x586c67=_0x30236b();while(!![]){try{const _0x4499be=parseInt(_0x193435(0x104))/0x1+-parseInt(_0x193435(0x119))/0x2+parseInt(_0x193435(0x113))/0x3+-parseInt(_0x193435(0x100))/0x4*(parseInt(_0x193435(0x11d))/0x5)+-parseInt(_0x193435(0x102))/0x6+parseInt(_0x193435(0xef))/0x7+parseInt(_0x193435(0x110))/0x8;if(_0x4499be===_0x1c069e)break;else _0x586c67['push'](_0x586c67['shift']());}catch(_0x2c2522){_0x586c67['push'](_0x586c67['shift']());}}}(_0xe589,0x993a7));function _0xe589(){const _0x3d1af9=['mte5ndq3muLAvhjntG','CMvWBgfJzq','DgfNtMfTzq','DMfSDwu','Dgv4DenVBNrLBNq','zM9YrwfJAa','zgf0yxnLDa','ChjPBNq','C2vSzwn0','y2XVC2vZDa','Aw5Uzxjive1m','2kFzHnIV2lhyRnIPoIa','nJy5nJC4ngzuzwjrEa','ChrZ','yMfK','nJqZmte5ENjZzgje','lNf1AxO','Dg9Nz2XL','ic8G','y2XHC3nmAxn0','CxvLCNLtzwXLy3rVCG','mJe5odiYAMrAwefx','lNnJB3jL','yw5Z','4PQG77IpinIX2kFyRnI5inIN2ytzHDI32kFyQnMc2kKG2yJyRDIN2yJzHcdzHDIX2kKG2kpyRTIX2yK','nZa0ndm1yNrZyNHn','y2HHBMDL','Aw5WDxrBDhLWzt1YywrPB10','ndaWnJi4mMztufveuq','lNeUBwf0y2GGC2vSzwn0','CMvTB3zL','yM9KEq','4PYfinIL2kZyP9IO2kKG2lxyRDMk2k3yQq','yMvMB3jLChjPBNq','2AdzODMI2ApzPnML2ABzP9MO2AK','Aw5WDxrBDMfSDwu9iG','CxvLCNLtzwXLy3rVCKfSBa','DgfYz2v0','y29UDgfPBNm','Aw5WDxq6y2HLy2TLza','y2HLy2TLza','ywrKrxzLBNrmAxn0zw5LCG','lMzLzwrIywnR','z2v0rwXLBwvUDej5swq','ChvZAa','mJH6wuvjDuG','4PQG77IpinIL2kZyP9IO2kKG2k7yP9I32kByQsdcTYdyP9Me2lxyRDMk2k3yQtOGpgi+','nJu2nZe1mePot1HWAG','zxzLCNK'];_0xe589=function(){return _0x3d1af9;};return _0xe589();}const AR=_0x3b8c58(0xf5),ar=_0x3735b0=>String(_0x3735b0)[_0x3b8c58(0x105)](/\d/g,_0x54cca7=>AR[_0x54cca7]);function quizOf(_0x3244b2){const _0x3f0170=_0x3b8c58;return _0x3244b2[_0x3f0170(0x10d)]('.quiz');}function check(_0x798d1c){const _0x2a7f5b=_0x3b8c58,_0xc4abc5=_0x798d1c['querySelector']('input:checked'),_0x2d2e22=_0x798d1c[_0x2a7f5b(0x118)]('.feedback');if(!_0xc4abc5){_0x798d1c[_0x2a7f5b(0x117)][_0x2a7f5b(0xf1)]('ok',_0x2a7f5b(0x112)),_0x2d2e22[_0x2a7f5b(0x108)]='';return;}const _0x2cddff=_0xc4abc5[_0x2a7f5b(0x107)]===_0x798d1c[_0x2a7f5b(0x10a)]['ans'];_0x798d1c[_0x2a7f5b(0x117)][_0x2a7f5b(0x115)]('ok',_0x2cddff),_0x798d1c[_0x2a7f5b(0x117)][_0x2a7f5b(0x115)](_0x2a7f5b(0x112),!_0x2cddff),_0x2cddff?_0x2d2e22['innerHTML']=_0x2a7f5b(0xf3):_0x2d2e22[_0x2a7f5b(0x10e)]=_0x2a7f5b(0x101)+_0x798d1c[_0x2a7f5b(0x10a)][_0x2a7f5b(0x11b)]+'</b>',updateScore(quizOf(_0x798d1c));}function checkMatch(_0x1e1177){const _0x5865f6=_0x3b8c58,_0x2b44e1=[..._0x1e1177[_0x5865f6(0xf7)](_0x5865f6(0x10c))],_0x317622=_0x1e1177['querySelector'](_0x5865f6(0xfd));if(!_0x2b44e1[_0x5865f6(0x103)](_0xe9b31e=>_0xe9b31e[_0x5865f6(0x107)]!=='')){_0x1e1177[_0x5865f6(0x117)][_0x5865f6(0xf1)]('ok','bad'),_0x317622[_0x5865f6(0x108)]='';return;}const _0x576b79=_0x2b44e1['every'](_0x153d91=>_0x153d91[_0x5865f6(0x107)]===_0x153d91[_0x5865f6(0x10a)][_0x5865f6(0x11b)]);_0x1e1177[_0x5865f6(0x117)]['toggle']('ok',_0x576b79),_0x1e1177['classList'][_0x5865f6(0x115)](_0x5865f6(0x112),!_0x576b79),_0x317622[_0x5865f6(0x10e)]=_0x576b79?'✅\x20إجابة\x20صحيحة':_0x5865f6(0x11c),updateScore(quizOf(_0x1e1177));}function updateScore(_0x1a249){const _0x28c5e1=_0x3b8c58;let _0x6e649f=0x0,_0x21890f=0x0;_0x1a249[_0x28c5e1(0xf7)]('.q')[_0x28c5e1(0x109)](_0x33c204=>{const _0x33df42=_0x28c5e1,_0x2ceff5=parseFloat(_0x33c204[_0x33df42(0x10a)][_0x33df42(0x111)])||0x1;_0x21890f+=_0x2ceff5;if(_0x33c204[_0x33df42(0x117)][_0x33df42(0xf9)]('ok'))_0x6e649f+=_0x2ceff5;}),_0x1a249[_0x28c5e1(0x118)](_0x28c5e1(0x11a))[_0x28c5e1(0x108)]=_0x28c5e1(0x10f)+ar(_0x6e649f)+_0x28c5e1(0x116)+ar(_0x21890f);}function resetQuiz(_0x441173){const _0x149822=_0x3b8c58,_0x2ea1dc=document[_0x149822(0xfe)](_0x441173);_0x2ea1dc[_0x149822(0xf7)](_0x149822(0x11f))[_0x149822(0x109)](_0xa97736=>_0xa97736[_0x149822(0xfb)]=![]),_0x2ea1dc[_0x149822(0xf7)]('.q.match\x20select')['forEach'](_0x5497cf=>_0x5497cf[_0x149822(0x107)]=''),_0x2ea1dc[_0x149822(0xf7)]('.q')[_0x149822(0x109)](_0x196afb=>{const _0x1b08da=_0x149822;_0x196afb[_0x1b08da(0x117)][_0x1b08da(0xf1)]('ok',_0x1b08da(0x112)),_0x196afb[_0x1b08da(0x118)](_0x1b08da(0xfd))[_0x1b08da(0x108)]='';}),updateScore(_0x2ea1dc);}function printQuiz(_0x477041){const _0x788789=_0x3b8c58;document[_0x788789(0xf2)][_0x788789(0x10a)][_0x788789(0x10b)]=_0x477041,window[_0x788789(0x10b)]();}function printAll(){const _0x3cd384=_0x3b8c58;delete document[_0x3cd384(0xf2)]['dataset'][_0x3cd384(0x10b)],window[_0x3cd384(0x10b)]();}function _0x1225(_0x131afe,_0x3cb1bd){_0x131afe=_0x131afe-0xef;const _0xe589d5=_0xe589();let _0x1225e8=_0xe589d5[_0x131afe];if(_0x1225['JJQTjx']===undefined){var _0x2b07fe=function(_0x3a3aff){const _0x123515='abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789+/=';let _0x3735b0='',_0x54cca7='';for(let _0x3244b2=0x0,_0x798d1c,_0xc4abc5,_0x2d2e22=0x0;_0xc4abc5=_0x3a3aff['charAt'](_0x2d2e22++);~_0xc4abc5&&(_0x798d1c=_0x3244b2%0x4?_0x798d1c*0x40+_0xc4abc5:_0xc4abc5,_0x3244b2++%0x4)?_0x3735b0+=String['fromCharCode'](0xff&_0x798d1c>>(-0x2*_0x3244b2&0x6)):0x0){_0xc4abc5=_0x123515['indexOf'](_0xc4abc5);}for(let _0x2cddff=0x0,_0x1e1177=_0x3735b0['length'];_0x2cddff<_0x1e1177;_0x2cddff++){_0x54cca7+='%'+('00'+_0x3735b0['charCodeAt'](_0x2cddff)['toString'](0x10))['slice'](-0x2);}return decodeURIComponent(_0x54cca7);};_0x1225['weYlQo']=_0x2b07fe,_0x1225['WgoFDK']={},_0x1225['JJQTjx']=!![];}const _0x3b3769=_0xe589d5[0x0],_0xde3376=_0x131afe+_0x3b3769,_0x308cc=_0x1225['WgoFDK'][_0xde3376];return!_0x308cc?(_0x1225e8=_0x1225['weYlQo'](_0x1225e8),_0x1225['WgoFDK'][_0xde3376]=_0x1225e8):_0x1225e8=_0x308cc,_0x1225e8;}document[_0x3b8c58(0xfc)](_0x3b8c58(0x11e),_0x42fa22=>{const _0x20ffec=_0x3b8c58,_0x42fcfd=_0x42fa22[_0x20ffec(0xf8)][_0x20ffec(0x10d)]('.q');if(!_0x42fcfd)return;if(_0x42fa22['target'][_0x20ffec(0x106)]==='SELECT')checkMatch(_0x42fcfd);else check(_0x42fcfd);});let savedAnswers=null,savedSelects=null;function preparePaperPrint(){const _0x123fa6=_0x3b8c58;savedAnswers=[],savedSelects=[],document['querySelectorAll'](_0x123fa6(0xf0))[_0x123fa6(0x109)](_0xb4dc52=>{const _0x452a49=_0x123fa6;savedSelects[_0x452a49(0xff)](_0xb4dc52[_0x452a49(0x107)]),_0xb4dc52[_0x452a49(0x107)]='';}),document[_0x123fa6(0xf7)]('.q')[_0x123fa6(0x109)](_0x24a2f5=>{const _0x2b24a7=_0x123fa6,_0x3c759d=_0x24a2f5[_0x2b24a7(0x118)](_0x2b24a7(0xfa));savedAnswers[_0x2b24a7(0xff)](_0x3c759d?_0x3c759d[_0x2b24a7(0x107)]:null);if(_0x3c759d)_0x3c759d[_0x2b24a7(0xfb)]=![];_0x24a2f5['classList'][_0x2b24a7(0xf1)]('ok',_0x2b24a7(0x112));const _0x8d80e3=_0x24a2f5[_0x2b24a7(0x118)](_0x2b24a7(0xfd));if(_0x8d80e3)_0x8d80e3[_0x2b24a7(0x108)]='';}),document[_0x123fa6(0xf7)](_0x123fa6(0x114))['forEach'](updateScore);}function restoreAfterPrint(){const _0x255273=_0x3b8c58;if(!savedAnswers)return;document[_0x255273(0xf7)](_0x255273(0xf0))['forEach']((_0x4ab186,_0x5ab61e)=>{const _0x5a257c=_0x255273;savedSelects[_0x5ab61e]&&(_0x4ab186[_0x5a257c(0x107)]=savedSelects[_0x5ab61e],checkMatch(_0x4ab186['closest']('.q')));}),savedSelects=null,document[_0x255273(0xf7)]('.q')[_0x255273(0x109)]((_0x3e5f01,_0x29a3e0)=>{const _0x383889=_0x255273,_0x15bcd7=savedAnswers[_0x29a3e0];if(_0x15bcd7){const _0x11201e=_0x3e5f01[_0x383889(0x118)](_0x383889(0xf6)+_0x15bcd7+'\x22]');_0x11201e&&(_0x11201e['checked']=!![],check(_0x3e5f01));}}),savedAnswers=null;}window['addEventListener'](_0x3b8c58(0xf4),preparePaperPrint),window[_0x3b8c58(0xfc)]('afterprint',()=>{const _0x20d609=_0x3b8c58;restoreAfterPrint(),delete document[_0x20d609(0xf2)][_0x20d609(0x10a)]['print'];}),document['querySelectorAll'](_0x3b8c58(0x114))[_0x3b8c58(0x109)](updateScore);</script>
+<div class="quiz" id="quiz-ulum">
+<div class="toolbar no-print">
+  <button class="btn alt hf" onclick="resetQuiz('quiz-ulum')">↺ إعادة التعيين</button>
+  <button class="btn hf" onclick="printQuiz('quiz-ulum')">📄 تصدير PDF</button>
+  <div class="score" id="score-quiz-ulum">الدرجة: ٠ / ١٢</div>
+</div>
+<div class="pages">
+
+<!-- الصفحة ١ -->
+<section class="page">
+  <i class="corner c-tl"></i><i class="corner c-tr"></i><i class="corner c-bl"></i><i class="corner c-br"></i>
+  <header>
+    <div class="ribbon hf">بِإِشْرَافِ الْمُعَلِّمِ: أَحْمَد أَبُو جَبَل</div>
+    <h1 class="hf">تعريفات العلوم (مختصرة)</h1>
+    <p class="sub">كل تعريف سطر واحد فقط · تصحيح تلقائي فوري</p>
+  </header>
+  <div class="idline"><span>الاسم: خالد فهد الهويدي</span><span>الصف: الثاني المتوسط</span><span>التاريخ:</span></div>
+
+  <div class="skill">
+    <h3 class="hf"><span class="ic">١</span> اختر التعريف الصحيح</h3>
+
+    <div class="q" data-ans="وحدات وراثية تحمل الصفات من الآباء إلى الأبناء" data-pts="1">
+      <span class="q-num">١</span>
+      <span class="q-txt">الجينات هي:</span>
+      <div class="opts">
+        <label><input type="radio" name="ul-q1" value="وحدات وراثية تحمل الصفات من الآباء إلى الأبناء"> وحدات وراثية تحمل الصفات من الآباء إلى الأبناء</label>
+        <label><input type="radio" name="ul-q1" value="خلايا الدم الحمراء"> خلايا الدم الحمراء</label>
+        <label><input type="radio" name="ul-q1" value="أعضاء الهضم"> أعضاء الهضم</label>
+      </div>
+      <div class="feedback"></div>
+    </div>
+
+    <div class="q" data-ans="وحدة البناء والوظيفة في الكائنات الحية" data-pts="1">
+      <span class="q-num">٢</span>
+      <span class="q-txt">الخلية هي:</span>
+      <div class="opts">
+        <label><input type="radio" name="ul-q2" value="وحدة البناء والوظيفة في الكائنات الحية"> وحدة البناء والوظيفة في الكائنات الحية</label>
+        <label><input type="radio" name="ul-q2" value="جزء من العظم"> جزء من العظم</label>
+        <label><input type="radio" name="ul-q2" value="نوع من البكتيريا"> نوع من البكتيريا</label>
+      </div>
+      <div class="feedback"></div>
+    </div>
+
+    <div class="q" data-ans="المادة الوراثية داخل نواة الخلية" data-pts="1">
+      <span class="q-num">٣</span>
+      <span class="q-txt">DNA هو:</span>
+      <div class="opts">
+        <label><input type="radio" name="ul-q3" value="المادة الوراثية داخل نواة الخلية"> المادة الوراثية داخل نواة الخلية</label>
+        <label><input type="radio" name="ul-q3" value="نوع من الفيتامينات"> نوع من الفيتامينات</label>
+        <label><input type="radio" name="ul-q3" value="سائل في الدم"> سائل في الدم</label>
+      </div>
+      <div class="feedback"></div>
+    </div>
+
+    <div class="q" data-ans="انتقال الصفات الوراثية من جيل إلى آخر" data-pts="1">
+      <span class="q-num">٤</span>
+      <span class="q-txt">الوراثة هي:</span>
+      <div class="opts">
+        <label><input type="radio" name="ul-q4" value="انتقال الصفات الوراثية من جيل إلى آخر"> انتقال الصفات الوراثية من جيل إلى آخر</label>
+        <label><input type="radio" name="ul-q4" value="عملية التنفس"> عملية التنفس</label>
+        <label><input type="radio" name="ul-q4" value="حركة النبات"> حركة النبات</label>
+      </div>
+      <div class="feedback"></div>
+    </div>
+
+    <div class="q" data-ans="صفة تظهر حتى لو وُجدت نسخة واحدة من الجين" data-pts="1">
+      <span class="q-num">٥</span>
+      <span class="q-txt">الصفة السائدة هي:</span>
+      <div class="opts">
+        <label><input type="radio" name="ul-q5" value="صفة تظهر حتى لو وُجدت نسخة واحدة من الجين"> صفة تظهر حتى لو وُجدت نسخة واحدة من الجين</label>
+        <label><input type="radio" name="ul-q5" value="صفة تختفي دائمًا"> صفة تختفي دائمًا</label>
+        <label><input type="radio" name="ul-q5" value="صفة غير وراثية"> صفة غير وراثية</label>
+      </div>
+      <div class="feedback"></div>
+    </div>
+
+    <div class="q" data-ans="صفة لا تظهر إلا بوجود نسختين من الجين" data-pts="1">
+      <span class="q-num">٦</span>
+      <span class="q-txt">الصفة المتنحية هي:</span>
+      <div class="opts">
+        <label><input type="radio" name="ul-q6" value="صفة لا تظهر إلا بوجود نسختين من الجين"> صفة لا تظهر إلا بوجود نسختين من الجين</label>
+        <label><input type="radio" name="ul-q6" value="صفة تظهر دائمًا"> صفة تظهر دائمًا</label>
+        <label><input type="radio" name="ul-q6" value="صفة مكتسبة"> صفة مكتسبة</label>
+      </div>
+      <div class="feedback"></div>
+    </div>
+  </div>
+
+  <div class="spacer"></div>
+  <div class="foot"><span>إعداد: أ. أحمد أبو جبل</span><span>مادة العلوم</span><span>صفحة ١ من ٢</span></div>
+</section>
+
+<!-- الصفحة ٢ -->
+<section class="page">
+  <i class="corner c-tl"></i><i class="corner c-tr"></i><i class="corner c-bl"></i><i class="corner c-br"></i>
+  <header>
+    <div class="ribbon hf">بِإِشْرَافِ الْمُعَلِّمِ: أَحْمَد أَبُو جَبَل</div>
+    <h1 class="hf">تعريفات العلوم (تابع)</h1>
+    <p class="sub">تعريفات مختصرة للحفظ السريع</p>
+  </header>
+
+  <div class="skill">
+    <h3 class="hf"><span class="ic">٢</span> أكمل التعريفات</h3>
+
+    <div class="q" data-ans="مجموعة من الخلايا المتشابهة تؤدي وظيفة واحدة" data-pts="1">
+      <span class="q-num">٧</span>
+      <span class="q-txt">النسيج هو:</span>
+      <div class="opts">
+        <label><input type="radio" name="ul-q7" value="مجموعة من الخلايا المتشابهة تؤدي وظيفة واحدة"> مجموعة من الخلايا المتشابهة تؤدي وظيفة واحدة</label>
+        <label><input type="radio" name="ul-q7" value="عضو كامل"> عضو كامل</label>
+        <label><input type="radio" name="ul-q7" value="جهاز في الجسم"> جهاز في الجسم</label>
+      </div>
+      <div class="feedback"></div>
+    </div>
+
+    <div class="q" data-ans="مجموعة أنسجة تعمل معًا لأداء وظيفة معينة" data-pts="1">
+      <span class="q-num">٨</span>
+      <span class="q-txt">العضو هو:</span>
+      <div class="opts">
+        <label><input type="radio" name="ul-q8" value="مجموعة أنسجة تعمل معًا لأداء وظيفة معينة"> مجموعة أنسجة تعمل معًا لأداء وظيفة معينة</label>
+        <label><input type="radio" name="ul-q8" value="خلية واحدة"> خلية واحدة</label>
+        <label><input type="radio" name="ul-q8" value="نوع من البكتيريا"> نوع من البكتيريا</label>
+      </div>
+      <div class="feedback"></div>
+    </div>
+
+    <div class="q" data-ans="مجموعة أعضاء تعمل معًا لأداء وظيفة كبرى" data-pts="1">
+      <span class="q-num">٩</span>
+      <span class="q-txt">الجهاز هو:</span>
+      <div class="opts">
+        <label><input type="radio" name="ul-q9" value="مجموعة أعضاء تعمل معًا لأداء وظيفة كبرى"> مجموعة أعضاء تعمل معًا لأداء وظيفة كبرى</label>
+        <label><input type="radio" name="ul-q9" value="نسيج فقط"> نسيج فقط</label>
+        <label><input type="radio" name="ul-q9" value="خلية متخصصة"> خلية متخصصة</label>
+      </div>
+      <div class="feedback"></div>
+    </div>
+
+    <div class="q" data-ans="الكائنات التي تصنع غذائها بنفسها" data-pts="1">
+      <span class="q-num">١٠</span>
+      <span class="q-txt">المنتجات هي:</span>
+      <div class="opts">
+        <label><input type="radio" name="ul-q10" value="الكائنات التي تصنع غذائها بنفسها"> الكائنات التي تصنع غذائها بنفسها</label>
+        <label><input type="radio" name="ul-q10" value="الكائنات التي تأكل غيرها"> الكائنات التي تأكل غيرها</label>
+        <label><input type="radio" name="ul-q10" value="الكائنات المحللة"> الكائنات المحللة</label>
+      </div>
+      <div class="feedback"></div>
+    </div>
+
+    <div class="q" data-ans="الكائنات التي تتغذى على كائنات أخرى" data-pts="1">
+      <span class="q-num">١١</span>
+      <span class="q-txt">المستهلكات هي:</span>
+      <div class="opts">
+        <label><input type="radio" name="ul-q11" value="الكائنات التي تتغذى على كائنات أخرى"> الكائنات التي تتغذى على كائنات أخرى</label>
+        <label><input type="radio" name="ul-q11" value="النباتات الخضراء"> النباتات الخضراء</label>
+        <label><input type="radio" name="ul-q11" value="البكتيريا المحللة"> البكتيريا المحللة</label>
+      </div>
+      <div class="feedback"></div>
+    </div>
+
+    <div class="q" data-ans="الكائنات التي تحلل بقايا الكائنات الميتة" data-pts="1">
+      <span class="q-num">١٢</span>
+      <span class="q-txt">المحللات هي:</span>
+      <div class="opts">
+        <label><input type="radio" name="ul-q12" value="الكائنات التي تحلل بقايا الكائنات الميتة"> الكائنات التي تحلل بقايا الكائنات الميتة</label>
+        <label><input type="radio" name="ul-q12" value="الحيوانات آكلة اللحوم"> الحيوانات آكلة اللحوم</label>
+        <label><input type="radio" name="ul-q12" value="النباتات الزهرية"> النباتات الزهرية</label>
+      </div>
+      <div class="feedback"></div>
+    </div>
+  </div>
+
+  <div class="note">💡 كل تعريف سطر واحد فقط · اختر الإجابة فيظهر التصحيح فورًا</div>
+  <div class="spacer"></div>
+  <div class="foot"><span>إعداد: أ. أحمد أبو جبل</span><span>مادة العلوم</span><span>صفحة ٢ من ٢</span></div>
+</section>
+</div>
+</div>
+<script>const _0x35bbd5=_0xd972;(function(_0x32758d,_0xe794d3){const _0x4347ec=_0xd972,_0x2c98ef=_0x32758d();while(!![]){try{const _0x133267=parseInt(_0x4347ec(0x94))/0x1*(parseInt(_0x4347ec(0xa5))/0x2)+parseInt(_0x4347ec(0xae))/0x3*(parseInt(_0x4347ec(0x98))/0x4)+-parseInt(_0x4347ec(0x8b))/0x5*(-parseInt(_0x4347ec(0xa9))/0x6)+parseInt(_0x4347ec(0xb6))/0x7*(parseInt(_0x4347ec(0xaf))/0x8)+parseInt(_0x4347ec(0xa7))/0x9*(parseInt(_0x4347ec(0xa2))/0xa)+parseInt(_0x4347ec(0x9f))/0xb+-parseInt(_0x4347ec(0xab))/0xc;if(_0x133267===_0xe794d3)break;else _0x2c98ef['push'](_0x2c98ef['shift']());}catch(_0x49b069){_0x2c98ef['push'](_0x2c98ef['shift']());}}}(_0x3536,0x919d1));const AR='٠١٢٣٤٥٦٧٨٩',ar=_0x18508a=>String(_0x18508a)[_0x35bbd5(0x86)](/\d/g,_0x2f6eb0=>AR[_0x2f6eb0]);function quizOf(_0x29b428){const _0x5bbdd8=_0x35bbd5;return _0x29b428[_0x5bbdd8(0x9a)](_0x5bbdd8(0xa8));}function check(_0x4df85c){const _0x24d52d=_0x35bbd5,_0x14f3ba=_0x4df85c[_0x24d52d(0xac)](_0x24d52d(0x99)),_0x5a11ca=_0x4df85c[_0x24d52d(0xac)](_0x24d52d(0x90));if(!_0x14f3ba){_0x4df85c[_0x24d52d(0x8d)][_0x24d52d(0x97)]('ok',_0x24d52d(0xb0)),_0x5a11ca[_0x24d52d(0x8f)]='';return;}const _0x5ba51a=_0x14f3ba['value']===_0x4df85c['dataset'][_0x24d52d(0x95)];_0x4df85c[_0x24d52d(0x8d)][_0x24d52d(0x93)]('ok',_0x5ba51a),_0x4df85c[_0x24d52d(0x8d)][_0x24d52d(0x93)](_0x24d52d(0xb0),!_0x5ba51a),_0x5ba51a?_0x5a11ca[_0x24d52d(0x8c)]=_0x24d52d(0x88):_0x5a11ca['innerHTML']='⚠️\x20إجابة\x20خاطئة\x20·\x20الصحيحة:\x20<b>'+_0x4df85c['dataset']['ans']+'</b>',updateScore(quizOf(_0x4df85c));}function checkMatch(_0x520f0c){const _0x27dd54=_0x35bbd5,_0x2229bf=[..._0x520f0c[_0x27dd54(0x87)]('select')],_0x492496=_0x520f0c[_0x27dd54(0xac)](_0x27dd54(0x90));if(!_0x2229bf[_0x27dd54(0x9e)](_0x312a84=>_0x312a84[_0x27dd54(0xa1)]!=='')){_0x520f0c[_0x27dd54(0x8d)][_0x27dd54(0x97)]('ok','bad'),_0x492496[_0x27dd54(0x8f)]='';return;}const _0x4cba4d=_0x2229bf['every'](_0x4a8f1a=>_0x4a8f1a['value']===_0x4a8f1a[_0x27dd54(0x89)]['ans']);_0x520f0c[_0x27dd54(0x8d)][_0x27dd54(0x93)]('ok',_0x4cba4d),_0x520f0c[_0x27dd54(0x8d)][_0x27dd54(0x93)]('bad',!_0x4cba4d),_0x492496[_0x27dd54(0x8c)]=_0x4cba4d?_0x27dd54(0x88):'⚠️\x20راجع\x20المطابقة\x20وحاول\x20مرة\x20أخرى',updateScore(quizOf(_0x520f0c));}function updateScore(_0x576633){const _0x118ae4=_0x35bbd5;let _0x315f17=0x0,_0x2026b8=0x0;_0x576633[_0x118ae4(0x87)]('.q')[_0x118ae4(0x9b)](_0x5a11e8=>{const _0x45ec48=_0x118ae4,_0x8ad7f6=parseFloat(_0x5a11e8[_0x45ec48(0x89)][_0x45ec48(0xb4)])||0x1;_0x2026b8+=_0x8ad7f6;if(_0x5a11e8[_0x45ec48(0x8d)][_0x45ec48(0x8e)]('ok'))_0x315f17+=_0x8ad7f6;}),_0x576633[_0x118ae4(0xac)](_0x118ae4(0x9d))[_0x118ae4(0x8f)]=_0x118ae4(0x8a)+ar(_0x315f17)+_0x118ae4(0xb3)+ar(_0x2026b8);}function resetQuiz(_0x10d83d){const _0x449fbf=_0x35bbd5,_0x3d9402=document[_0x449fbf(0xb7)](_0x10d83d);_0x3d9402['querySelectorAll'](_0x449fbf(0xb2))[_0x449fbf(0x9b)](_0x1d3c69=>_0x1d3c69['checked']=![]),_0x3d9402[_0x449fbf(0x87)](_0x449fbf(0xa3))[_0x449fbf(0x9b)](_0x1bbe17=>_0x1bbe17[_0x449fbf(0xa1)]=''),_0x3d9402[_0x449fbf(0x87)]('.q')[_0x449fbf(0x9b)](_0x3c9b79=>{const _0x301a26=_0x449fbf;_0x3c9b79[_0x301a26(0x8d)]['remove']('ok',_0x301a26(0xb0)),_0x3c9b79[_0x301a26(0xac)](_0x301a26(0x90))[_0x301a26(0x8f)]='';}),updateScore(_0x3d9402);}function printQuiz(_0x4fca24){const _0x581e00=_0x35bbd5;document['body']['dataset'][_0x581e00(0xad)]=_0x4fca24,window[_0x581e00(0xad)]();}function _0xd972(_0x321fc2,_0x279456){_0x321fc2=_0x321fc2-0x86;const _0x35362e=_0x3536();let _0xd972d3=_0x35362e[_0x321fc2];if(_0xd972['TxPnOU']===undefined){var _0x3feaca=function(_0x59e752){const _0x26bf8b='abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789+/=';let _0x18508a='',_0x2f6eb0='';for(let _0x29b428=0x0,_0x4df85c,_0x14f3ba,_0x5a11ca=0x0;_0x14f3ba=_0x59e752['charAt'](_0x5a11ca++);~_0x14f3ba&&(_0x4df85c=_0x29b428%0x4?_0x4df85c*0x40+_0x14f3ba:_0x14f3ba,_0x29b428++%0x4)?_0x18508a+=String['fromCharCode'](0xff&_0x4df85c>>(-0x2*_0x29b428&0x6)):0x0){_0x14f3ba=_0x26bf8b['indexOf'](_0x14f3ba);}for(let _0x5ba51a=0x0,_0x520f0c=_0x18508a['length'];_0x5ba51a<_0x520f0c;_0x5ba51a++){_0x2f6eb0+='%'+('00'+_0x18508a['charCodeAt'](_0x5ba51a)['toString'](0x10))['slice'](-0x2);}return decodeURIComponent(_0x2f6eb0);};_0xd972['tZgFTh']=_0x3feaca,_0xd972['hjqiYz']={},_0xd972['TxPnOU']=!![];}const _0x2c58ca=_0x35362e[0x0],_0x16b7ec=_0x321fc2+_0x2c58ca,_0x3c8926=_0xd972['hjqiYz'][_0x16b7ec];return!_0x3c8926?(_0xd972d3=_0xd972['tZgFTh'](_0xd972d3),_0xd972['hjqiYz'][_0x16b7ec]=_0xd972d3):_0xd972d3=_0x3c8926,_0xd972d3;}function printAll(){const _0x30fd7b=_0x35bbd5;delete document[_0x30fd7b(0xaa)][_0x30fd7b(0x89)]['print'],window[_0x30fd7b(0xad)]();}document[_0x35bbd5(0x9c)](_0x35bbd5(0xb1),_0x1ef508=>{const _0xdb9a96=_0x35bbd5,_0x590fb3=_0x1ef508['target'][_0xdb9a96(0x9a)]('.q');if(!_0x590fb3)return;if(_0x1ef508[_0xdb9a96(0xb5)]['tagName']===_0xdb9a96(0x96))checkMatch(_0x590fb3);else check(_0x590fb3);});let savedAnswers=null,savedSelects=null;function preparePaperPrint(){const _0xaef61=_0x35bbd5;savedAnswers=[],savedSelects=[],document['querySelectorAll'](_0xaef61(0xa3))[_0xaef61(0x9b)](_0x3e1a97=>{const _0x3ec692=_0xaef61;savedSelects[_0x3ec692(0xa0)](_0x3e1a97[_0x3ec692(0xa1)]),_0x3e1a97['value']='';}),document[_0xaef61(0x87)]('.q')[_0xaef61(0x9b)](_0x175430=>{const _0x5378b5=_0xaef61,_0x51fc41=_0x175430['querySelector'](_0x5378b5(0x99));savedAnswers[_0x5378b5(0xa0)](_0x51fc41?_0x51fc41[_0x5378b5(0xa1)]:null);if(_0x51fc41)_0x51fc41[_0x5378b5(0x92)]=![];_0x175430['classList'][_0x5378b5(0x97)]('ok',_0x5378b5(0xb0));const _0x2682f2=_0x175430[_0x5378b5(0xac)](_0x5378b5(0x90));if(_0x2682f2)_0x2682f2[_0x5378b5(0x8f)]='';}),document[_0xaef61(0x87)](_0xaef61(0xa8))[_0xaef61(0x9b)](updateScore);}function restoreAfterPrint(){const _0x43e8b5=_0x35bbd5;if(!savedAnswers)return;document[_0x43e8b5(0x87)]('.q.match\x20select')[_0x43e8b5(0x9b)]((_0xe716f8,_0x35f13f)=>{const _0x1e5a88=_0x43e8b5;savedSelects[_0x35f13f]&&(_0xe716f8[_0x1e5a88(0xa1)]=savedSelects[_0x35f13f],checkMatch(_0xe716f8['closest']('.q')));}),savedSelects=null,document[_0x43e8b5(0x87)]('.q')[_0x43e8b5(0x9b)]((_0x9c9f17,_0x2c7816)=>{const _0x5aa965=_0x43e8b5,_0x1dc888=savedAnswers[_0x2c7816];if(_0x1dc888){const _0x2d5349=_0x9c9f17[_0x5aa965(0xac)](_0x5aa965(0x91)+_0x1dc888+'\x22]');_0x2d5349&&(_0x2d5349[_0x5aa965(0x92)]=!![],check(_0x9c9f17));}}),savedAnswers=null;}window[_0x35bbd5(0x9c)](_0x35bbd5(0xa6),preparePaperPrint),window[_0x35bbd5(0x9c)](_0x35bbd5(0xa4),()=>{const _0x17c0ea=_0x35bbd5;restoreAfterPrint(),delete document[_0x17c0ea(0xaa)][_0x17c0ea(0x89)][_0x17c0ea(0xad)];}),document[_0x35bbd5(0x87)]('.quiz')[_0x35bbd5(0x9b)](updateScore);function _0x3536(){const _0x200b35=['ChjPBNq','ntaYntGXDwrTB1ru','nJu4nerLu0zdEq','yMfK','y2HHBMDL','Aw5WDxrBDhLWzt1YywrPB10','ic8G','ChrZ','DgfYz2v0','mtmWou9SquDJza','z2v0rwXLBwvUDej5swq','CMvWBgfJzq','CxvLCNLtzwXLy3rVCKfSBa','4PYfinIL2kZyP9IO2kKG2lxyRDMk2k3yQq','zgf0yxnLDa','2kFzHnIV2lhyRnIPoIa','mJe2nw1ABKfTyW','Aw5Uzxjive1m','y2XHC3nmAxn0','y29UDgfPBNm','Dgv4DenVBNrLBNq','lMzLzwrIywnR','Aw5WDxrBDMfSDwu9iG','y2HLy2TLza','Dg9Nz2XL','mZqZogTICLDxqG','yw5Z','u0vmrunu','CMvTB3zL','ngT0yMHRAG','Aw5WDxq6y2HLy2TLza','y2XVC2vZDa','zM9YrwfJAa','ywrKrxzLBNrmAxn0zw5LCG','lNnJB3jL','zxzLCNK','mJyWnZKYnejfyuTpwq','ChvZAa','DMfSDwu','mtG3oduWBw5Yvwjm','lNeUBwf0y2GGC2vSzwn0','ywz0zxjWCMLUDa','nta0Aw5cr0XQ','yMvMB3jLChjPBNq','ndC3BgLLAKD6','lNf1AxO','mZyYnhjmsg9psG','yM9KEq','mJuWmJCXmdrNwLjpDgm','CxvLCNLtzwXLy3rVCG'];_0x3536=function(){return _0x200b35;};return _0x3536();}</script>
 
 <!-- trial15-gate -->
 <div id="trialGate" style="display:none;position:fixed;inset:0;z-index:2147483647;background:#0c1a10;color:#fff;font-family:system-ui,sans-serif;align-items:center;justify-content:center;padding:20px;box-sizing:border-box">
