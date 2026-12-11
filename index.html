@@ -1,0 +1,1205 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0, user-scalable=yes, viewport-fit=cover">
+<title>اختبارات الرياضيات والعلوم - أ. أحمد أبو جبل</title>
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800;900&display=swap" rel="stylesheet">
+<style>
+:root{--ink:#2b1810;--brown:#4a2e1b;--gold:#8c6d3b;--gold-soft:#c4a97d;--paper:#fcf8f0;--cream:#f7f1e5;--muted:#7a5828;--red:#dc2626;--green:#15803d}
+*{box-sizing:border-box;margin:0;padding:0}
+html{-webkit-text-size-adjust:100%}
+body{font-family:'Cairo',sans-serif;background:#2c221e;color:var(--ink);padding:16px 8px 40px;min-height:100vh;overflow-x:hidden}
+.hf{font-family:'Cairo',sans-serif}
+@page{size:A4 portrait;margin:0}
+*{-webkit-print-color-adjust:exact;print-color-adjust:exact}
+
+.app-title{text-align:center;font-weight:900;font-size:clamp(15px,4.2vw,20px);color:#f3d59a;margin-bottom:12px;text-shadow:0 2px 8px rgba(0,0,0,.4);padding:0 8px}
+.toolbar{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;align-items:center;margin-bottom:16px;z-index:10;position:relative}
+.btn{font-family:'Cairo',sans-serif;font-weight:700;font-size:14px;border:0;border-radius:12px;padding:10px 14px;cursor:pointer;color:#fff;background:#b45309;box-shadow:0 4px 10px rgba(0,0,0,.3);-webkit-tap-highlight-color:transparent}
+.btn.alt{background:#4a2e1b}.btn.on{background:var(--green)}
+.score{font-family:'Cairo',sans-serif;font-weight:900;background:#fff8eb;color:var(--brown);border:2px solid var(--gold);border-radius:12px;padding:8px 14px;font-size:14px}
+
+.pages{display:flex;flex-direction:column;align-items:center;gap:20px;width:100%;max-width:900px;margin:0 auto}
+.page{width:100%;max-width:210mm;background:var(--paper);
+  background-image:radial-gradient(circle at 50% 50%,rgba(255,255,255,.8),rgba(245,235,218,.5));
+  border:4px double var(--gold);outline:2px solid var(--brown);outline-offset:-8px;
+  padding:12px 14px 10px;display:flex;flex-direction:column;position:relative;box-shadow:0 12px 36px rgba(0,0,0,.45)}
+.corner{position:absolute;width:22px;height:22px;border:3px solid var(--gold);pointer-events:none}
+.c-tl{top:4px;left:4px;border-right:0;border-bottom:0}.c-tr{top:4px;right:4px;border-left:0;border-bottom:0}
+.c-bl{bottom:4px;left:4px;border-right:0;border-top:0}.c-br{bottom:4px;right:4px;border-left:0;border-top:0}
+
+header{text-align:center;border-bottom:2px solid var(--gold);padding-bottom:6px;margin-bottom:8px}
+.ribbon{display:inline-block;background:var(--brown);color:var(--paper);padding:2px 14px;border-radius:99px;font-weight:700;font-size:12px;margin-bottom:4px}
+h1{font-size:clamp(15px,4.2vw,20px);font-weight:900;line-height:1.35}
+.sub{font-size:11px;color:var(--muted);font-weight:700;margin-top:2px}
+
+.skill{background:#fff;border:2px solid var(--gold);border-radius:10px;padding:8px 10px;margin-bottom:8px}
+.skill h3{font-family:'Cairo',sans-serif;font-size:13px;color:var(--brown);margin-bottom:6px;display:flex;align-items:center;gap:6px;line-height:1.4}
+.skill h3 .ic{background:var(--brown);color:#f3d59a;width:22px;height:22px;border-radius:50%;display:grid;place-items:center;font-size:12px;flex:none}
+
+.q{margin-bottom:7px;padding:6px 8px;background:var(--cream);border-radius:8px;border:1px dashed var(--gold-soft);transition:all .25s;break-inside:avoid;page-break-inside:avoid}
+.q.ok{background:#dcfce7;border-color:var(--green);border-style:solid}
+.q.bad{background:#fee2e2;border-color:var(--red);border-style:solid}
+.q .q-num{font-family:'Cairo',sans-serif;font-size:11px;font-weight:900;background:var(--gold);color:#fff;border-radius:99px;padding:1px 8px;display:inline-block;margin-left:6px}
+.q .q-txt{font-weight:700;font-size:13.5px;line-height:1.55}
+.opts{display:flex;flex-wrap:wrap;gap:6px 12px;margin-top:5px;padding-right:4px}
+.opts label{font-size:13px;font-weight:700;cursor:pointer;display:flex;align-items:center;gap:4px;padding:3px 6px;border-radius:6px;transition:background .2s}
+.opts label:hover{background:rgba(140,109,59,.12)}
+.opts input{accent-color:var(--brown);width:15px;height:15px}
+
+.mrows{display:flex;flex-direction:column;gap:6px;margin-top:6px}
+.mrow{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.mterm{font-weight:800;font-size:13px;background:#fff;border:1px solid var(--gold-soft);border-radius:8px;padding:3px 8px}
+.mrow select{font-family:'Cairo',sans-serif;font-weight:700;font-size:13px;color:var(--ink);background:#fff;border:1.5px solid var(--gold);border-radius:8px;padding:4px 6px;flex:1;min-width:200px;max-width:100%}
+.mrows{display:flex;flex-direction:column;gap:6px;margin-top:6px}
+.mrow{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.mterm{font-weight:800;font-size:13px;background:#fff;border:1px solid var(--gold-soft);border-radius:8px;padding:3px 8px}
+.mrow select{font-family:'Cairo',sans-serif;font-weight:700;font-size:13px;color:var(--ink);background:#fff;border:1.5px solid var(--gold);border-radius:8px;padding:4px 6px;flex:1;min-width:200px;max-width:100%}
+.mrows{display:flex;flex-direction:column;gap:6px;margin-top:6px}
+.mrow{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.mterm{font-weight:800;font-size:13px;background:#fff;border:1px solid var(--gold-soft);border-radius:8px;padding:3px 8px}
+.mrow select{font-family:'Cairo',sans-serif;font-weight:700;font-size:13px;color:var(--ink);background:#fff;border:1.5px solid var(--gold);border-radius:8px;padding:4px 6px;flex:1;min-width:200px;max-width:100%}
+.feedback{font-size:12px;font-weight:800;margin-top:4px;display:none;align-items:center;gap:4px}
+.q.ok .feedback,.q.bad .feedback{display:flex}
+.q.ok .feedback{color:var(--green)}
+.q.bad .feedback{color:var(--red)}
+
+.note{background:#fff8eb;border:1px solid var(--gold);border-radius:10px;padding:6px 10px;text-align:center;font-size:12px;font-weight:700;margin-top:4px}
+.foot{display:flex;flex-wrap:wrap;justify-content:space-between;gap:4px;font-size:10px;font-weight:700;color:var(--muted);padding:5px 4px 0;border-top:1px solid var(--gold);margin-top:auto}
+.spacer{flex:1}
+.idline{display:flex;flex-wrap:wrap;gap:8px;font-family:'Cairo',sans-serif;font-weight:700;font-size:12px;margin-bottom:6px}
+.idline span{flex:1;min-width:90px;border-bottom:1.5px dotted var(--gold);padding-bottom:2px}
+
+@media print{
+  body{background:none!important;padding:0!important}.no-print{display:none!important}
+  .pages{display:block!important;max-width:none!important;gap:0!important}
+  .page{width:210mm!important;height:auto!important;max-width:none!important;min-height:260mm!important;box-shadow:none!important;page-break-after:always;margin:0;padding:7mm 9mm 5mm;overflow:visible!important}
+  .page:last-child{page-break-after:auto}
+  .page,.q,.skill,header,.note,.foot,.idline{break-inside:avoid!important;page-break-inside:avoid!important}
+  /* ورقة امتحان نظيفة للحل الورقي: خط أكبر يملأ الصفحة، ولا تظهر إجابات ولا تصحيح */
+  .q-txt{font-size:15px!important;line-height:1.55!important}
+  .opts label{font-size:14px!important;padding:4px 6px!important}
+  .opts input{width:17px!important;height:17px!important}
+  .q{padding:8px 10px!important;margin-bottom:10px!important}
+  .skill{padding:10px!important}
+  .skill h3{font-size:15px!important}
+  h1{font-size:22px!important}
+  .sub{font-size:13px!important}
+  .note{font-size:13px!important}
+  .feedback{display:none!important}
+  .q.ok,.q.bad{background:var(--cream)!important;border-color:var(--gold-soft)!important;border-style:dashed!important}
+  .mrow select{-webkit-appearance:none;appearance:none;border:1.5px solid var(--gold)!important;background:#fff!important;min-width:90mm!important}
+  .mterm{font-size:15px!important}
+  .mrow select{-webkit-appearance:none;appearance:none;border:1.5px solid var(--gold)!important;background:#fff!important;min-width:90mm!important}
+  .mterm{font-size:15px!important}
+  .mrow select{-webkit-appearance:none;appearance:none;border:1.5px solid var(--gold)!important;background:#fff!important;min-width:90mm!important}
+  .mterm{font-size:15px!important}
+  /* توزيع الأسئلة بالتساوي على كامل الصفحة فتملأ الورقة دون فراغ كبير أسفلها */
+  .skill{flex:1;display:flex!important;flex-direction:column;justify-content:space-evenly}
+  .spacer{display:none!important}
+}
+@media screen and (max-width:480px){.btn{font-size:12px;padding:8px 10px}.page{padding:10px 8px}.opts{flex-direction:column;gap:4px}}
+
+/* hub header */
+.hub{text-align:center;margin-bottom:20px}
+.hub h1{font-size:clamp(18px,5vw,24px);font-weight:900;color:#f3d59a;text-shadow:0 2px 8px rgba(0,0,0,.4)}
+.hub p{font-weight:700;color:#f3d59a;font-size:13px;margin-top:4px}
+.hub-nav{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;margin-top:10px}
+.hub-nav a{font-family:'Cairo',sans-serif;font-weight:700;font-size:14px;color:#2b1810;background:#f3d59a;border-radius:12px;padding:10px 14px;text-decoration:none;box-shadow:0 4px 10px rgba(0,0,0,.3)}
+.quiz{margin-bottom:34px}
+@media print{
+  body[data-print] .quiz{display:none!important}
+  body[data-print="quiz-khawas"] #quiz-khawas{display:block!important}
+  body[data-print="quiz-ulum"] #quiz-ulum{display:block!important}
+  body[data-print="quiz-khalaya"] #quiz-khalaya{display:block!important}
+}
+</style>
+<script>
+/* ملكية: إعداد المعلم أحمد فتحي أبو جبل — اختبارات الرياضيات والعلوم، النسخ الرسمية على نطاقاته المعتمدة فقط */
+(function(){var ok=['ahmdgbl16.github.io','ahmedgabal.com','www.ahmedgabal.com','localhost','127.0.0.1',''];var h=location.hostname,p=location.protocol;if(p==='capacitor:'||p==='ionic:'||p==='file:'||ok.indexOf(h)>-1)return;document.documentElement.style.display='none';document.addEventListener('DOMContentLoaded',function(){document.body.innerHTML='<div dir="rtl" style="font-family:sans-serif;text-align:center;padding:60px 24px;font-size:22px;line-height:2">هذا التطبيق ملك للمعلم أحمد فتحي أبو جبل<br>وهذه نسخة غير مصرح بها لا تعمل خارج المواقع الرسمية</div>';document.documentElement.style.display='block';});})();
+</script>
+</head>
+<body>
+<div class="hub no-print hf">
+  <h1>اختبارات الرياضيات والعلوم</h1>
+  <p>ثلاثة اختبارات في ملف واحد · تصحيح تلقائي فوري</p>
+  <div class="hub-nav">
+    <a href="#quiz-khawas">١ · خواص الضرب</a>
+    <a href="#quiz-ulum">٢ · تعريفات العلوم</a>
+    <a href="#quiz-khalaya">٣ · الخلية والوراثة</a>
+    <button class="btn hf" onclick="printAll()">📄 تصدير الكل PDF</button>
+  </div>
+</div>
+<div class="quiz" id="quiz-khawas">
+<div class="toolbar no-print">
+  <button class="btn alt hf" onclick="resetQuiz('quiz-khawas')">↺ إعادة التعيين</button>
+  <button class="btn hf" onclick="printQuiz('quiz-khawas')">📄 تصدير PDF</button>
+  <div class="score" id="score-quiz-khawas">الدرجة: ٠ / ١٢</div>
+</div>
+<div class="pages">
+
+<!-- ==================== الصفحة ١ ==================== -->
+<section class="page">
+  <i class="corner c-tl"></i><i class="corner c-tr"></i><i class="corner c-bl"></i><i class="corner c-br"></i>
+  <header>
+    <div class="ribbon hf">بِإِشْرَافِ الْمُعَلِّمِ: أَحْمَد أَبُو جَبَل</div>
+    <h1 class="hf">خواص الضرب والمفاهيم الأساسية</h1>
+    <p class="sub">تصحيح تلقائي فوري</p>
+  </header>
+  <div class="idline"><span>الاسم:</span><span>الصف:</span><span>التاريخ:</span></div>
+
+  <div class="skill">
+    <h3 class="hf"><span class="ic">١</span> أكمل الفراغات باختيار الإجابة الصحيحة</h3>
+
+    <div class="q" data-ans="صفر" data-pts="1">
+      <span class="q-num">١</span>
+      <span class="q-txt">ناتج ضرب صفر في عدد = ........</span>
+      <div class="opts">
+        <label><input type="radio" name="kw-q1" value="واحد"> واحد</label>
+        <label><input type="radio" name="kw-q1" value="صفر"> صفر</label>
+        <label><input type="radio" name="kw-q1" value="العدد نفسه"> العدد نفسه</label>
+      </div>
+      <div class="feedback"></div>
+    </div>
+
+    <div class="q" data-ans="العدد نفسه" data-pts="1">
+      <span class="q-num">٢</span>
+      <span class="q-txt">ناتج ضرب واحد في عدد = ........</span>
+      <div class="opts">
+        <label><input type="radio" name="kw-q2" value="صفر"> صفر</label>
+        <label><input type="radio" name="kw-q2" value="واحد"> واحد</label>
+        <label><input type="radio" name="kw-q2" value="العدد نفسه"> العدد نفسه</label>
+      </div>
+      <div class="feedback"></div>
+    </div>
+
+    <div class="q" data-ans="٠ أو ٥" data-pts="1">
+      <span class="q-num">٣</span>
+      <span class="q-txt">آحاد ناتج ضرب عدد في ٥ دائمًا ........</span>
+      <div class="opts">
+        <label><input type="radio" name="kw-q3" value="٠ أو ٥"> ٠ أو ٥</label>
+        <label><input type="radio" name="kw-q3" value="زوجي فقط"> زوجي فقط</label>
+        <label><input type="radio" name="kw-q3" value="فردي فقط"> فردي فقط</label>
+      </div>
+      <div class="feedback"></div>
+    </div>
+
+    <div class="q" data-ans="الضرب" data-pts="1">
+      <span class="q-num">٤</span>
+      <span class="q-txt">عملية تجري على عددين وتمثل جمعًا متكررًا تسمى ........</span>
+      <div class="opts">
+        <label><input type="radio" name="kw-q4" value="الجمع"> الجمع</label>
+        <label><input type="radio" name="kw-q4" value="الضرب"> الضرب</label>
+        <label><input type="radio" name="kw-q4" value="الطرح"> الطرح</label>
+      </div>
+      <div class="feedback"></div>
+    </div>
+
+    <div class="q" data-ans="جملة الضرب" data-pts="1">
+      <span class="q-num">٥</span>
+      <span class="q-txt">٧ × ٥ = ٣٥ تُسمى ........</span>
+      <div class="opts">
+        <label><input type="radio" name="kw-q5" value="جملة الضرب"> جملة الضرب</label>
+        <label><input type="radio" name="kw-q5" value="ناتج الجمع"> ناتج الجمع</label>
+        <label><input type="radio" name="kw-q5" value="معادلة"> معادلة</label>
+      </div>
+      <div class="feedback"></div>
+    </div>
+
+    <div class="q" data-ans="الشبكات" data-pts="1">
+      <span class="q-num">٦</span>
+      <span class="q-txt">ترتيب الأشياء في صفوف متساوية وأعمدة متساوية يسمى ........</span>
+      <div class="opts">
+        <label><input type="radio" name="kw-q6" value="الصفوف"> الصفوف</label>
+        <label><input type="radio" name="kw-q6" value="الشبكات"> الشبكات</label>
+        <label><input type="radio" name="kw-q6" value="المجموعات"> المجموعات</label>
+      </div>
+      <div class="feedback"></div>
+    </div>
+
+  </div>
+
+  <div class="spacer"></div>
+  <div class="foot"><span>إعداد: أ. أحمد أبو جبل</span><span>مادة الرياضيات</span><span>صفحة ١ من ٢</span></div>
+</section>
+
+<!-- ==================== الصفحة ٢ ==================== -->
+<section class="page">
+  <i class="corner c-tl"></i><i class="corner c-tr"></i><i class="corner c-bl"></i><i class="corner c-br"></i>
+  <header>
+    <div class="ribbon hf">بِإِشْرَافِ الْمُعَلِّمِ: أَحْمَد أَبُو جَبَل</div>
+    <h1 class="hf">خواص الضرب (تابع)</h1>
+    <p class="sub">خاصية الإبدال · التجميع · العنصر المحايد · الضرب في صفر</p>
+  </header>
+
+  <div class="skill">
+    <h3 class="hf"><span class="ic">٢</span> أكمل الفراغات واختَر الخاصية الصحيحة</h3>
+
+    <div class="q" data-ans="عوامل" data-pts="1">
+      <span class="q-num">٧</span>
+      <span class="q-txt">الأعداد التي يتم ضربها تسمى ........</span>
+      <div class="opts">
+        <label><input type="radio" name="kw-q7" value="نواتج"> نواتج</label>
+        <label><input type="radio" name="kw-q7" value="عوامل"> عوامل</label>
+        <label><input type="radio" name="kw-q7" value="مقسومات"> مقسومات</label>
+      </div>
+      <div class="feedback"></div>
+    </div>
+
+    <div class="q" data-ans="ناتج الضرب" data-pts="1">
+      <span class="q-num">٨</span>
+      <span class="q-txt">العدد الناتج من ضرب العوامل يسمى ........</span>
+      <div class="opts">
+        <label><input type="radio" name="kw-q8" value="العامل"> العامل</label>
+        <label><input type="radio" name="kw-q8" value="ناتج الضرب"> ناتج الضرب</label>
+        <label><input type="radio" name="kw-q8" value="المضروب"> المضروب</label>
+      </div>
+      <div class="feedback"></div>
+    </div>
+
+    <div class="q" data-ans="خاصية الإبدال" data-pts="1">
+      <span class="q-num">٩</span>
+      <span class="q-txt">تغيير ترتيب الأعداد المضروبة لا يغيّر ناتج الضرب ← تُسمى ........</span>
+      <div class="opts">
+        <label><input type="radio" name="kw-q9" value="خاصية الإبدال"> خاصية الإبدال</label>
+        <label><input type="radio" name="kw-q9" value="خاصية التجميع"> خاصية التجميع</label>
+        <label><input type="radio" name="kw-q9" value="خاصية التوزيع"> خاصية التوزيع</label>
+      </div>
+      <div class="feedback"></div>
+    </div>
+
+    <div class="q" data-ans="خاصية التجميع" data-pts="1">
+      <span class="q-num">١٠</span>
+      <span class="q-txt">تجميع ضرب العوامل لا يغيّر ناتج الضرب ← تُسمى ........</span>
+      <div class="opts">
+        <label><input type="radio" name="kw-q10" value="خاصية الإبدال"> خاصية الإبدال</label>
+        <label><input type="radio" name="kw-q10" value="خاصية التجميع"> خاصية التجميع</label>
+        <label><input type="radio" name="kw-q10" value="خاصية العنصر المحايد"> خاصية العنصر المحايد</label>
+      </div>
+      <div class="feedback"></div>
+    </div>
+
+    <div class="q" data-ans="خاصية الضرب في صفر" data-pts="1">
+      <span class="q-num">١١</span>
+      <span class="q-txt">عند ضرب أي عدد في صفر يكون الناتج صفر ← تُسمى ........</span>
+      <div class="opts">
+        <label><input type="radio" name="kw-q11" value="خاصية العنصر المحايد الضربي"> خاصية العنصر المحايد الضربي</label>
+        <label><input type="radio" name="kw-q11" value="خاصية الضرب في صفر"> خاصية الضرب في صفر</label>
+        <label><input type="radio" name="kw-q11" value="خاصية الإبدال"> خاصية الإبدال</label>
+      </div>
+      <div class="feedback"></div>
+    </div>
+
+    <div class="q" data-ans="خاصية العنصر المحايد الضربي" data-pts="1">
+      <span class="q-num">١٢</span>
+      <span class="q-txt">تُسمى خاصية ضرب العدد في ١ ........</span>
+      <div class="opts">
+        <label><input type="radio" name="kw-q12" value="خاصية الضرب في صفر"> خاصية الضرب في صفر</label>
+        <label><input type="radio" name="kw-q12" value="خاصية العنصر المحايد الضربي"> خاصية العنصر المحايد الضربي</label>
+        <label><input type="radio" name="kw-q12" value="خاصية الإبدال"> خاصية الإبدال</label>
+      </div>
+      <div class="feedback"></div>
+    </div>
+  </div>
+
+  <div class="note">💡 اختر الإجابة فيظهر التصحيح فورًا: أخضر = صحيحة · أحمر = خاطئة مع الإجابة الصحيحة</div>
+  <div class="spacer"></div>
+  <div class="foot"><span>إعداد: أ. أحمد أبو جبل</span><span>مادة الرياضيات</span><span>صفحة ٢ من ٢</span></div>
+</section>
+</div>
+</div>
+<div class="quiz" id="quiz-ulum">
+<div class="toolbar no-print">
+  <button class="btn alt hf" onclick="resetQuiz('quiz-ulum')">↺ إعادة التعيين</button>
+  <button class="btn hf" onclick="printQuiz('quiz-ulum')">📄 تصدير PDF</button>
+  <div class="score" id="score-quiz-ulum">الدرجة: ٠ / ١٢</div>
+</div>
+<div class="pages">
+
+<!-- الصفحة ١ -->
+<section class="page">
+  <i class="corner c-tl"></i><i class="corner c-tr"></i><i class="corner c-bl"></i><i class="corner c-br"></i>
+  <header>
+    <div class="ribbon hf">بِإِشْرَافِ الْمُعَلِّمِ: أَحْمَد أَبُو جَبَل</div>
+    <h1 class="hf">تعريفات العلوم (مختصرة)</h1>
+    <p class="sub">كل تعريف سطر واحد فقط · تصحيح تلقائي فوري</p>
+  </header>
+  <div class="idline"><span>الاسم: خالد فهد الهويدي</span><span>الصف: الثاني المتوسط</span><span>التاريخ:</span></div>
+
+  <div class="skill">
+    <h3 class="hf"><span class="ic">١</span> اختر التعريف الصحيح</h3>
+
+    <div class="q" data-ans="وحدات وراثية تحمل الصفات من الآباء إلى الأبناء" data-pts="1">
+      <span class="q-num">١</span>
+      <span class="q-txt">الجينات هي:</span>
+      <div class="opts">
+        <label><input type="radio" name="ul-q1" value="وحدات وراثية تحمل الصفات من الآباء إلى الأبناء"> وحدات وراثية تحمل الصفات من الآباء إلى الأبناء</label>
+        <label><input type="radio" name="ul-q1" value="خلايا الدم الحمراء"> خلايا الدم الحمراء</label>
+        <label><input type="radio" name="ul-q1" value="أعضاء الهضم"> أعضاء الهضم</label>
+      </div>
+      <div class="feedback"></div>
+    </div>
+
+    <div class="q" data-ans="وحدة البناء والوظيفة في الكائنات الحية" data-pts="1">
+      <span class="q-num">٢</span>
+      <span class="q-txt">الخلية هي:</span>
+      <div class="opts">
+        <label><input type="radio" name="ul-q2" value="وحدة البناء والوظيفة في الكائنات الحية"> وحدة البناء والوظيفة في الكائنات الحية</label>
+        <label><input type="radio" name="ul-q2" value="جزء من العظم"> جزء من العظم</label>
+        <label><input type="radio" name="ul-q2" value="نوع من البكتيريا"> نوع من البكتيريا</label>
+      </div>
+      <div class="feedback"></div>
+    </div>
+
+    <div class="q" data-ans="المادة الوراثية داخل نواة الخلية" data-pts="1">
+      <span class="q-num">٣</span>
+      <span class="q-txt">DNA هو:</span>
+      <div class="opts">
+        <label><input type="radio" name="ul-q3" value="المادة الوراثية داخل نواة الخلية"> المادة الوراثية داخل نواة الخلية</label>
+        <label><input type="radio" name="ul-q3" value="نوع من الفيتامينات"> نوع من الفيتامينات</label>
+        <label><input type="radio" name="ul-q3" value="سائل في الدم"> سائل في الدم</label>
+      </div>
+      <div class="feedback"></div>
+    </div>
+
+    <div class="q" data-ans="انتقال الصفات الوراثية من جيل إلى آخر" data-pts="1">
+      <span class="q-num">٤</span>
+      <span class="q-txt">الوراثة هي:</span>
+      <div class="opts">
+        <label><input type="radio" name="ul-q4" value="انتقال الصفات الوراثية من جيل إلى آخر"> انتقال الصفات الوراثية من جيل إلى آخر</label>
+        <label><input type="radio" name="ul-q4" value="عملية التنفس"> عملية التنفس</label>
+        <label><input type="radio" name="ul-q4" value="حركة النبات"> حركة النبات</label>
+      </div>
+      <div class="feedback"></div>
+    </div>
+
+    <div class="q" data-ans="صفة تظهر حتى لو وُجدت نسخة واحدة من الجين" data-pts="1">
+      <span class="q-num">٥</span>
+      <span class="q-txt">الصفة السائدة هي:</span>
+      <div class="opts">
+        <label><input type="radio" name="ul-q5" value="صفة تظهر حتى لو وُجدت نسخة واحدة من الجين"> صفة تظهر حتى لو وُجدت نسخة واحدة من الجين</label>
+        <label><input type="radio" name="ul-q5" value="صفة تختفي دائمًا"> صفة تختفي دائمًا</label>
+        <label><input type="radio" name="ul-q5" value="صفة غير وراثية"> صفة غير وراثية</label>
+      </div>
+      <div class="feedback"></div>
+    </div>
+
+    <div class="q" data-ans="صفة لا تظهر إلا بوجود نسختين من الجين" data-pts="1">
+      <span class="q-num">٦</span>
+      <span class="q-txt">الصفة المتنحية هي:</span>
+      <div class="opts">
+        <label><input type="radio" name="ul-q6" value="صفة لا تظهر إلا بوجود نسختين من الجين"> صفة لا تظهر إلا بوجود نسختين من الجين</label>
+        <label><input type="radio" name="ul-q6" value="صفة تظهر دائمًا"> صفة تظهر دائمًا</label>
+        <label><input type="radio" name="ul-q6" value="صفة مكتسبة"> صفة مكتسبة</label>
+      </div>
+      <div class="feedback"></div>
+    </div>
+  </div>
+
+  <div class="spacer"></div>
+  <div class="foot"><span>إعداد: أ. أحمد أبو جبل</span><span>مادة العلوم</span><span>صفحة ١ من ٢</span></div>
+</section>
+
+<!-- الصفحة ٢ -->
+<section class="page">
+  <i class="corner c-tl"></i><i class="corner c-tr"></i><i class="corner c-bl"></i><i class="corner c-br"></i>
+  <header>
+    <div class="ribbon hf">بِإِشْرَافِ الْمُعَلِّمِ: أَحْمَد أَبُو جَبَل</div>
+    <h1 class="hf">تعريفات العلوم (تابع)</h1>
+    <p class="sub">تعريفات مختصرة للحفظ السريع</p>
+  </header>
+
+  <div class="skill">
+    <h3 class="hf"><span class="ic">٢</span> أكمل التعريفات</h3>
+
+    <div class="q" data-ans="مجموعة من الخلايا المتشابهة تؤدي وظيفة واحدة" data-pts="1">
+      <span class="q-num">٧</span>
+      <span class="q-txt">النسيج هو:</span>
+      <div class="opts">
+        <label><input type="radio" name="ul-q7" value="مجموعة من الخلايا المتشابهة تؤدي وظيفة واحدة"> مجموعة من الخلايا المتشابهة تؤدي وظيفة واحدة</label>
+        <label><input type="radio" name="ul-q7" value="عضو كامل"> عضو كامل</label>
+        <label><input type="radio" name="ul-q7" value="جهاز في الجسم"> جهاز في الجسم</label>
+      </div>
+      <div class="feedback"></div>
+    </div>
+
+    <div class="q" data-ans="مجموعة أنسجة تعمل معًا لأداء وظيفة معينة" data-pts="1">
+      <span class="q-num">٨</span>
+      <span class="q-txt">العضو هو:</span>
+      <div class="opts">
+        <label><input type="radio" name="ul-q8" value="مجموعة أنسجة تعمل معًا لأداء وظيفة معينة"> مجموعة أنسجة تعمل معًا لأداء وظيفة معينة</label>
+        <label><input type="radio" name="ul-q8" value="خلية واحدة"> خلية واحدة</label>
+        <label><input type="radio" name="ul-q8" value="نوع من البكتيريا"> نوع من البكتيريا</label>
+      </div>
+      <div class="feedback"></div>
+    </div>
+
+    <div class="q" data-ans="مجموعة أعضاء تعمل معًا لأداء وظيفة كبرى" data-pts="1">
+      <span class="q-num">٩</span>
+      <span class="q-txt">الجهاز هو:</span>
+      <div class="opts">
+        <label><input type="radio" name="ul-q9" value="مجموعة أعضاء تعمل معًا لأداء وظيفة كبرى"> مجموعة أعضاء تعمل معًا لأداء وظيفة كبرى</label>
+        <label><input type="radio" name="ul-q9" value="نسيج فقط"> نسيج فقط</label>
+        <label><input type="radio" name="ul-q9" value="خلية متخصصة"> خلية متخصصة</label>
+      </div>
+      <div class="feedback"></div>
+    </div>
+
+    <div class="q" data-ans="الكائنات التي تصنع غذائها بنفسها" data-pts="1">
+      <span class="q-num">١٠</span>
+      <span class="q-txt">المنتجات هي:</span>
+      <div class="opts">
+        <label><input type="radio" name="ul-q10" value="الكائنات التي تصنع غذائها بنفسها"> الكائنات التي تصنع غذائها بنفسها</label>
+        <label><input type="radio" name="ul-q10" value="الكائنات التي تأكل غيرها"> الكائنات التي تأكل غيرها</label>
+        <label><input type="radio" name="ul-q10" value="الكائنات المحللة"> الكائنات المحللة</label>
+      </div>
+      <div class="feedback"></div>
+    </div>
+
+    <div class="q" data-ans="الكائنات التي تتغذى على كائنات أخرى" data-pts="1">
+      <span class="q-num">١١</span>
+      <span class="q-txt">المستهلكات هي:</span>
+      <div class="opts">
+        <label><input type="radio" name="ul-q11" value="الكائنات التي تتغذى على كائنات أخرى"> الكائنات التي تتغذى على كائنات أخرى</label>
+        <label><input type="radio" name="ul-q11" value="النباتات الخضراء"> النباتات الخضراء</label>
+        <label><input type="radio" name="ul-q11" value="البكتيريا المحللة"> البكتيريا المحللة</label>
+      </div>
+      <div class="feedback"></div>
+    </div>
+
+    <div class="q" data-ans="الكائنات التي تحلل بقايا الكائنات الميتة" data-pts="1">
+      <span class="q-num">١٢</span>
+      <span class="q-txt">المحللات هي:</span>
+      <div class="opts">
+        <label><input type="radio" name="ul-q12" value="الكائنات التي تحلل بقايا الكائنات الميتة"> الكائنات التي تحلل بقايا الكائنات الميتة</label>
+        <label><input type="radio" name="ul-q12" value="الحيوانات آكلة اللحوم"> الحيوانات آكلة اللحوم</label>
+        <label><input type="radio" name="ul-q12" value="النباتات الزهرية"> النباتات الزهرية</label>
+      </div>
+      <div class="feedback"></div>
+    </div>
+  </div>
+
+  <div class="note">💡 كل تعريف سطر واحد فقط · اختر الإجابة فيظهر التصحيح فورًا</div>
+  <div class="spacer"></div>
+  <div class="foot"><span>إعداد: أ. أحمد أبو جبل</span><span>مادة العلوم</span><span>صفحة ٢ من ٢</span></div>
+</section>
+</div>
+</div>
+<div class="quiz" id="quiz-khalaya">
+<div class="toolbar no-print">
+  <button class="btn alt hf" onclick="resetQuiz('quiz-khalaya')">↺ إعادة التعيين</button>
+  <button class="btn hf" onclick="printQuiz('quiz-khalaya')">📄 تصدير PDF</button>
+  <div class="score" id="score-quiz-khalaya">الدرجة: ٠ / ٤١</div>
+</div>
+<div class="pages">
+
+<section class="page">
+  <i class="corner c-tl"></i><i class="corner c-tr"></i><i class="corner c-bl"></i><i class="corner c-br"></i>
+  <header>
+    <div class="ribbon hf">بِإِشْرَافِ الْمُعَلِّمِ: أَحْمَد أَبُو جَبَل</div>
+    <h1 class="hf">الخلية والوراثة</h1>
+    <p class="sub">تعريفات وأسئلة · تصحيح تلقائي فوري</p>
+  </header>
+  <div class="idline"><span>الاسم: خالد فهد الهويدي</span><span>الصف: الثاني المتوسط</span><span>التاريخ:</span></div>
+  <div class="skill">
+    <h3 class="hf"><span class="ic">١</span> النقل في الخلية</h3>
+
+    <div class="q" data-ans="خطأ" data-pts="1">
+      <span class="q-num">١</span>
+      <span class="q-txt">النقل السلبي يحتاج إلى طاقة من الخلية لنقل المواد. (صح أم خطأ؟)</span>
+      <div class="opts">
+        <label><input type="radio" name="kh-q1" value="صح"> صح</label>
+        <label><input type="radio" name="kh-q1" value="خطأ"> خطأ</label>
+      </div>
+      <div class="feedback"></div>
+    </div>
+
+    <div class="q" data-ans="النقل السلبي الذي يشمل الانتشار والأسموزية والمدعوم، والنقل النشط الذي يشمل النقل النشط والبلعمة والإخراج الخلوي" data-pts="1">
+      <span class="q-num">٢</span>
+      <span class="q-txt">ما أنواع النقل في الخلية؟</span>
+      <div class="opts">
+        <label><input type="radio" name="kh-q2" value="النقل السلبي الذي يشمل الانتشار والأسموزية فقط، دون أي نوع آخر من النقل"> النقل السلبي الذي يشمل الانتشار والأسموزية فقط، دون أي نوع آخر من النقل</label>
+        <label><input type="radio" name="kh-q2" value="النقل السلبي الذي يشمل الانتشار والأسموزية والمدعوم، والنقل النشط الذي يشمل النقل النشط والبلعمة والإخراج الخلوي"> النقل السلبي الذي يشمل الانتشار والأسموزية والمدعوم، والنقل النشط الذي يشمل النقل النشط والبلعمة والإخراج الخلوي</label>
+        <label><input type="radio" name="kh-q2" value="النقل النشط الذي يشمل الانتشار والأسموزية، والنقل السلبي الذي يشمل البلعمة والإخراج الخلوي"> النقل النشط الذي يشمل الانتشار والأسموزية، والنقل السلبي الذي يشمل البلعمة والإخراج الخلوي</label>
+      </div>
+      <div class="feedback"></div>
+    </div>
+
+    <div class="q" data-ans="انتقال الجزيئات من منطقة التركيز الأعلى إلى منطقة التركيز الأقل حتى تتساوى" data-pts="1">
+      <span class="q-num">٣</span>
+      <span class="q-txt">عرف الانتشار؟</span>
+      <div class="opts">
+        <label><input type="radio" name="kh-q3" value="انتقال الجزيئات من منطقة التركيز الأعلى إلى منطقة التركيز الأقل حتى تتساوى"> انتقال الجزيئات من منطقة التركيز الأعلى إلى منطقة التركيز الأقل حتى تتساوى</label>
+        <label><input type="radio" name="kh-q3" value="انتقال الجزيئات من منطقة التركيز الأقل إلى منطقة التركيز الأعلى ويحتاج إلى طاقة"> انتقال الجزيئات من منطقة التركيز الأقل إلى منطقة التركيز الأعلى ويحتاج إلى طاقة</label>
+        <label><input type="radio" name="kh-q3" value="انتقال الماء فقط عبر غشاء شبه منفذ من التركيز الأعلى إلى التركيز الأقل"> انتقال الماء فقط عبر غشاء شبه منفذ من التركيز الأعلى إلى التركيز الأقل</label>
+      </div>
+      <div class="feedback"></div>
+    </div>
+
+    <div class="q" data-ans="صح" data-pts="1">
+      <span class="q-num">٤</span>
+      <span class="q-txt">الخاصية الأسموزية هي انتشار الماء عبر غشاء شبه منفذ. (صح أم خطأ؟)</span>
+      <div class="opts">
+        <label><input type="radio" name="kh-q4" value="صح"> صح</label>
+        <label><input type="radio" name="kh-q4" value="خطأ"> خطأ</label>
+      </div>
+      <div class="feedback"></div>
+    </div>
+
+    <div class="q" data-ans="انتشار الجزيئات الكبيرة عبر الغشاء بمساعدة بروتينات ناقلة دون استهلاك طاقة" data-pts="1">
+      <span class="q-num">٥</span>
+      <span class="q-txt">عرف الانتشار المدعوم؟</span>
+      <div class="opts">
+        <label><input type="radio" name="kh-q5" value="انتشار الجزيئات الصغيرة عبر الغشاء مباشرة دون مساعدة أي بروتينات ناقلة"> انتشار الجزيئات الصغيرة عبر الغشاء مباشرة دون مساعدة أي بروتينات ناقلة</label>
+        <label><input type="radio" name="kh-q5" value="انتشار الجزيئات الكبيرة عبر الغشاء بمساعدة بروتينات ناقلة دون استهلاك طاقة"> انتشار الجزيئات الكبيرة عبر الغشاء بمساعدة بروتينات ناقلة دون استهلاك طاقة</label>
+        <label><input type="radio" name="kh-q5" value="نقل الجزيئات من التركيز الأقل إلى التركيز الأعلى باستهلاك طاقة من الخلية"> نقل الجزيئات من التركيز الأقل إلى التركيز الأعلى باستهلاك طاقة من الخلية</label>
+      </div>
+      <div class="feedback"></div>
+    </div>
+
+    <div class="q" data-ans="صح" data-pts="1">
+      <span class="q-num">٦</span>
+      <span class="q-txt">في النقل النشط تنتقل المواد من التركيز الأقل إلى التركيز الأعلى. (صح أم خطأ؟)</span>
+      <div class="opts">
+        <label><input type="radio" name="kh-q6" value="صح"> صح</label>
+        <label><input type="radio" name="kh-q6" value="خطأ"> خطأ</label>
+      </div>
+      <div class="feedback"></div>
+    </div>
+
+  </div>
+  <div class="spacer"></div>
+  <div class="foot"><span>إعداد: أ. أحمد أبو جبل</span><span>مادة العلوم</span><span>صفحة ١ من ٧</span></div>
+</section>
+
+<section class="page">
+  <i class="corner c-tl"></i><i class="corner c-tr"></i><i class="corner c-bl"></i><i class="corner c-br"></i>
+  <header>
+    <div class="ribbon hf">بِإِشْرَافِ الْمُعَلِّمِ: أَحْمَد أَبُو جَبَل</div>
+    <h1 class="hf">الخلية والوراثة (تابع)</h1>
+    <p class="sub">تعريفات وأسئلة</p>
+  </header>
+  <div class="skill">
+    <h3 class="hf"><span class="ic">٢</span> النقل والأيض والتغذية</h3>
+
+    <div class="q" data-ans="إدخال المواد الكبيرة إلى داخل الخلية بإحاطتها بالغشاء الخلوي وابتلاعها" data-pts="1">
+      <span class="q-num">٧</span>
+      <span class="q-txt">عرف البلعمة؟</span>
+      <div class="opts">
+        <label><input type="radio" name="kh-q7" value="إدخال المواد الكبيرة إلى داخل الخلية بإحاطتها بالغشاء الخلوي وابتلاعها"> إدخال المواد الكبيرة إلى داخل الخلية بإحاطتها بالغشاء الخلوي وابتلاعها</label>
+        <label><input type="radio" name="kh-q7" value="إخراج المواد الكبيرة من الخلية عبر حويصلات تندمج مع الغشاء الخلوي"> إخراج المواد الكبيرة من الخلية عبر حويصلات تندمج مع الغشاء الخلوي</label>
+        <label><input type="radio" name="kh-q7" value="انتشار الماء عبر الغشاء شبه المنفذ من التركيز الأعلى إلى التركيز الأقل"> انتشار الماء عبر الغشاء شبه المنفذ من التركيز الأعلى إلى التركيز الأقل</label>
+      </div>
+      <div class="feedback"></div>
+    </div>
+
+    <div class="q" data-ans="إخراج المواد من الخلية عبر حويصلات تندمج مع الغشاء الخلوي وتطلق محتواها" data-pts="1">
+      <span class="q-num">٨</span>
+      <span class="q-txt">عرف الإخراج الخلوي؟</span>
+      <div class="opts">
+        <label><input type="radio" name="kh-q8" value="إدخال المواد الكبيرة إلى الخلية بإحاطتها بالغشاء الخلوي وابتلاعها"> إدخال المواد الكبيرة إلى الخلية بإحاطتها بالغشاء الخلوي وابتلاعها</label>
+        <label><input type="radio" name="kh-q8" value="إخراج المواد من الخلية عبر حويصلات تندمج مع الغشاء الخلوي وتطلق محتواها"> إخراج المواد من الخلية عبر حويصلات تندمج مع الغشاء الخلوي وتطلق محتواها</label>
+        <label><input type="radio" name="kh-q8" value="انتقال الجزيئات الصغيرة عبر الغشاء من التركيز الأعلى إلى التركيز الأقل"> انتقال الجزيئات الصغيرة عبر الغشاء من التركيز الأعلى إلى التركيز الأقل</label>
+      </div>
+      <div class="feedback"></div>
+    </div>
+
+    <div class="q" data-ans="صح" data-pts="1">
+      <span class="q-num">٩</span>
+      <span class="q-txt">عمليات الأيض تشمل عمليات البناء والهدم داخل الخلية. (صح أم خطأ؟)</span>
+      <div class="opts">
+        <label><input type="radio" name="kh-q9" value="صح"> صح</label>
+        <label><input type="radio" name="kh-q9" value="خطأ"> خطأ</label>
+      </div>
+      <div class="feedback"></div>
+    </div>
+
+    <div class="q" data-ans="بروتينات تسرّع التفاعلات الكيميائية داخل الخلية دون أن تتغير أو تستهلك" data-pts="1">
+      <span class="q-num">١٠</span>
+      <span class="q-txt">عرف الإنزيمات؟</span>
+      <div class="opts">
+        <label><input type="radio" name="kh-q10" value="مواد كيميائية تتغير أثناء التفاعل ولا يمكن استخدامها مرة أخرى أبدًا"> مواد كيميائية تتغير أثناء التفاعل ولا يمكن استخدامها مرة أخرى أبدًا</label>
+        <label><input type="radio" name="kh-q10" value="جزيئات تنقل الأكسجين داخل الخلية وتخزن الطاقة في الميتوكوندريا"> جزيئات تنقل الأكسجين داخل الخلية وتخزن الطاقة في الميتوكوندريا</label>
+        <label><input type="radio" name="kh-q10" value="بروتينات تسرّع التفاعلات الكيميائية داخل الخلية دون أن تتغير أو تستهلك"> بروتينات تسرّع التفاعلات الكيميائية داخل الخلية دون أن تتغير أو تستهلك</label>
+      </div>
+      <div class="feedback"></div>
+    </div>
+
+    <div class="q match" data-pts="1">
+      <span class="q-num">١١</span>
+      <span class="q-txt">صل كل نوع بتعريفه الصحيح:</span>
+      <div class="mrows">
+        <div class="mrow">
+          <span class="mterm">المنتجات</span>
+          <select data-ans="تصنع غذاءها بنفسها باستخدام ضوء الشمس">
+            <option value="">……………</option>
+            <option value="تصنع غذاءها بنفسها باستخدام ضوء الشمس">تصنع غذاءها بنفسها باستخدام ضوء الشمس</option>
+            <option value="تتغذى على كائنات أخرى للحصول على غذائها">تتغذى على كائنات أخرى للحصول على غذائها</option>
+            <option value="تحلل بقايا الكائنات الميتة وتعيد المواد إلى التربة">تحلل بقايا الكائنات الميتة وتعيد المواد إلى التربة</option>
+          </select>
+        </div>
+        <div class="mrow">
+          <span class="mterm">المستهلكات</span>
+          <select data-ans="تتغذى على كائنات أخرى للحصول على غذائها">
+            <option value="">……………</option>
+            <option value="تتغذى على كائنات أخرى للحصول على غذائها">تتغذى على كائنات أخرى للحصول على غذائها</option>
+            <option value="تحلل بقايا الكائنات الميتة وتعيد المواد إلى التربة">تحلل بقايا الكائنات الميتة وتعيد المواد إلى التربة</option>
+            <option value="تصنع غذاءها بنفسها باستخدام ضوء الشمس">تصنع غذاءها بنفسها باستخدام ضوء الشمس</option>
+          </select>
+        </div>
+        <div class="mrow">
+          <span class="mterm">المحللات</span>
+          <select data-ans="تحلل بقايا الكائنات الميتة وتعيد المواد إلى التربة">
+            <option value="">……………</option>
+            <option value="تحلل بقايا الكائنات الميتة وتعيد المواد إلى التربة">تحلل بقايا الكائنات الميتة وتعيد المواد إلى التربة</option>
+            <option value="تصنع غذاءها بنفسها باستخدام ضوء الشمس">تصنع غذاءها بنفسها باستخدام ضوء الشمس</option>
+            <option value="تتغذى على كائنات أخرى للحصول على غذائها">تتغذى على كائنات أخرى للحصول على غذائها</option>
+          </select>
+        </div>
+      </div>
+      <div class="feedback"></div>
+    </div>
+
+    <div class="q" data-ans="عملية تحرير الطاقة المخزنة في الغذاء باستخدام الأكسجين داخل الميتوكوندريا" data-pts="1">
+      <span class="q-num">١٢</span>
+      <span class="q-txt">عرف التنفس الخلوي؟</span>
+      <div class="opts">
+        <label><input type="radio" name="kh-q12" value="عملية تحرير الطاقة المخزنة في الغذاء باستخدام الأكسجين داخل الميتوكوندريا"> عملية تحرير الطاقة المخزنة في الغذاء باستخدام الأكسجين داخل الميتوكوندريا</label>
+        <label><input type="radio" name="kh-q12" value="عملية تحرير الطاقة من الغذاء دون استخدام الأكسجين داخل السيتوبلازم"> عملية تحرير الطاقة من الغذاء دون استخدام الأكسجين داخل السيتوبلازم</label>
+        <label><input type="radio" name="kh-q12" value="عملية صنع الغذاء داخل الخلية باستخدام ضوء الشمس والماء وثاني أكسيد الكربون"> عملية صنع الغذاء داخل الخلية باستخدام ضوء الشمس والماء وثاني أكسيد الكربون</label>
+      </div>
+      <div class="feedback"></div>
+    </div>
+
+  </div>
+  <div class="spacer"></div>
+  <div class="foot"><span>إعداد: أ. أحمد أبو جبل</span><span>مادة العلوم</span><span>صفحة ٢ من ٧</span></div>
+</section>
+
+<section class="page">
+  <i class="corner c-tl"></i><i class="corner c-tr"></i><i class="corner c-bl"></i><i class="corner c-br"></i>
+  <header>
+    <div class="ribbon hf">بِإِشْرَافِ الْمُعَلِّمِ: أَحْمَد أَبُو جَبَل</div>
+    <h1 class="hf">الخلية والوراثة (تابع)</h1>
+    <p class="sub">تعريفات وأسئلة</p>
+  </header>
+  <div class="skill">
+    <h3 class="hf"><span class="ic">٣</span> التنفس ودورة الخلية</h3>
+
+    <div class="q" data-ans="خطأ" data-pts="1">
+      <span class="q-num">١٣</span>
+      <span class="q-txt">يحدث التخمر في وجود الأكسجين داخل الميتوكوندريا. (صح أم خطأ؟)</span>
+      <div class="opts">
+        <label><input type="radio" name="kh-q13" value="صح"> صح</label>
+        <label><input type="radio" name="kh-q13" value="خطأ"> خطأ</label>
+      </div>
+      <div class="feedback"></div>
+    </div>
+
+    <div class="q" data-ans="سلسلة الأحداث التي تمر بها الخلية من بداية تكوينها حتى انقسامها إلى خليتين" data-pts="1">
+      <span class="q-num">١٤</span>
+      <span class="q-txt">عرف دورة الخلية؟</span>
+      <div class="opts">
+        <label><input type="radio" name="kh-q14" value="المرحلة التي تتوقف فيها الخلية عن النمو وتنتظر إشارة الانقسام فقط"> المرحلة التي تتوقف فيها الخلية عن النمو وتنتظر إشارة الانقسام فقط</label>
+        <label><input type="radio" name="kh-q14" value="سلسلة الأحداث التي تمر بها الخلية من بداية تكوينها حتى انقسامها إلى خليتين"> سلسلة الأحداث التي تمر بها الخلية من بداية تكوينها حتى انقسامها إلى خليتين</label>
+        <label><input type="radio" name="kh-q14" value="عملية تضاعف الكروموسومات فقط داخل نواة الخلية قبل بدء الانقسام"> عملية تضاعف الكروموسومات فقط داخل نواة الخلية قبل بدء الانقسام</label>
+      </div>
+      <div class="feedback"></div>
+    </div>
+
+    <div class="q" data-ans="المدة الزمنية التي تستغرقها الخلية لإكمال دورة كاملة من النمو والانقسام" data-pts="1">
+      <span class="q-num">١٥</span>
+      <span class="q-txt">عرف زمن دورة الخلية؟</span>
+      <div class="opts">
+        <label><input type="radio" name="kh-q15" value="المدة الزمنية التي تستغرقها الخلية لإكمال دورة كاملة من النمو والانقسام"> المدة الزمنية التي تستغرقها الخلية لإكمال دورة كاملة من النمو والانقسام</label>
+        <label><input type="radio" name="kh-q15" value="الوقت الذي تستغرقه الكروموسومات للالتفاف حول البروتينات داخل النواة"> الوقت الذي تستغرقه الكروموسومات للالتفاف حول البروتينات داخل النواة</label>
+        <label><input type="radio" name="kh-q15" value="الفترة التي تبقى فيها الخلية في الطور البيني دون أن تنمو أو تتضاعف"> الفترة التي تبقى فيها الخلية في الطور البيني دون أن تنمو أو تتضاعف</label>
+      </div>
+      <div class="feedback"></div>
+    </div>
+
+    <div class="q" data-ans="خطأ" data-pts="1">
+      <span class="q-num">١٦</span>
+      <span class="q-txt">الطور البيني هو أقصر أطوار دورة الخلية. (صح أم خطأ؟)</span>
+      <div class="opts">
+        <label><input type="radio" name="kh-q16" value="صح"> صح</label>
+        <label><input type="radio" name="kh-q16" value="خطأ"> خطأ</label>
+      </div>
+      <div class="feedback"></div>
+    </div>
+
+    <div class="q" data-ans="انقسام نواة الخلية إلى نواتين متماثلتين يتبعه انقسام السيتوبلازم إلى خليتين" data-pts="1">
+      <span class="q-num">١٧</span>
+      <span class="q-txt">عرف الانقسام المتساوي (غير المباشر)؟</span>
+      <div class="opts">
+        <label><input type="radio" name="kh-q17" value="انقسام الخلية إلى أربع خلايا جديدة مختلفة في عدد الكروموسومات"> انقسام الخلية إلى أربع خلايا جديدة مختلفة في عدد الكروموسومات</label>
+        <label><input type="radio" name="kh-q17" value="انقسام السيتوبلازم فقط دون انقسام النواة أو الكروموسومات"> انقسام السيتوبلازم فقط دون انقسام النواة أو الكروموسومات</label>
+        <label><input type="radio" name="kh-q17" value="انقسام نواة الخلية إلى نواتين متماثلتين يتبعه انقسام السيتوبلازم إلى خليتين"> انقسام نواة الخلية إلى نواتين متماثلتين يتبعه انقسام السيتوبلازم إلى خليتين</label>
+      </div>
+      <div class="feedback"></div>
+    </div>
+
+    <div class="q" data-ans="صح" data-pts="1">
+      <span class="q-num">١٨</span>
+      <span class="q-txt">الكروموسوم تركيب داخل النواة يحمل الجينات. (صح أم خطأ؟)</span>
+      <div class="opts">
+        <label><input type="radio" name="kh-q18" value="صح"> صح</label>
+        <label><input type="radio" name="kh-q18" value="خطأ"> خطأ</label>
+      </div>
+      <div class="feedback"></div>
+    </div>
+
+  </div>
+  <div class="spacer"></div>
+  <div class="foot"><span>إعداد: أ. أحمد أبو جبل</span><span>مادة العلوم</span><span>صفحة ٣ من ٧</span></div>
+</section>
+
+<section class="page">
+  <i class="corner c-tl"></i><i class="corner c-tr"></i><i class="corner c-bl"></i><i class="corner c-br"></i>
+  <header>
+    <div class="ribbon hf">بِإِشْرَافِ الْمُعَلِّمِ: أَحْمَد أَبُو جَبَل</div>
+    <h1 class="hf">الخلية والوراثة (تابع)</h1>
+    <p class="sub">تعريفات وأسئلة</p>
+  </header>
+  <div class="skill">
+    <h3 class="hf"><span class="ic">٤</span> الكروموسومات والانقسام والتكاثر</h3>
+
+    <div class="q" data-ans="جزآ الكروموسوم المتضاعف المتماثلان المتصلان معًا عند السنترومير" data-pts="1">
+      <span class="q-num">١٩</span>
+      <span class="q-txt">عرف الكروماتيدات؟</span>
+      <div class="opts">
+        <label><input type="radio" name="kh-q19" value="جزآ الكروموسوم المتضاعف المتماثلان المتصلان معًا عند السنترومير"> جزآ الكروموسوم المتضاعف المتماثلان المتصلان معًا عند السنترومير</label>
+        <label><input type="radio" name="kh-q19" value="تراكيب تحمل الجينات وتوجد منفردة داخل نواة الخلية قبل التضاعف"> تراكيب تحمل الجينات وتوجد منفردة داخل نواة الخلية قبل التضاعف</label>
+        <label><input type="radio" name="kh-q19" value="جزيئات صغيرة تنقل التعليمات الوراثية من النواة إلى الريبوسومات"> جزيئات صغيرة تنقل التعليمات الوراثية من النواة إلى الريبوسومات</label>
+      </div>
+      <div class="feedback"></div>
+    </div>
+
+    <div class="q" data-ans="الكروموسوم المتضاعف يتكون من كروماتيدين شقيقين متصلين عند السنترومير" data-pts="1">
+      <span class="q-num">٢٠</span>
+      <span class="q-txt">ما العلاقة بين الكروموسومات والكروماتيدات؟</span>
+      <div class="opts">
+        <label><input type="radio" name="kh-q20" value="الكروماتيدات عبارة عن أزواج من الكروموسومات المستقلة داخل النواة"> الكروماتيدات عبارة عن أزواج من الكروموسومات المستقلة داخل النواة</label>
+        <label><input type="radio" name="kh-q20" value="الكروموسوم المتضاعف يتكون من كروماتيدين شقيقين متصلين عند السنترومير"> الكروموسوم المتضاعف يتكون من كروماتيدين شقيقين متصلين عند السنترومير</label>
+        <label><input type="radio" name="kh-q20" value="الكروموسومات تنتج من اتحاد كروماتيدين من خليتين مختلفتين"> الكروموسومات تنتج من اتحاد كروماتيدين من خليتين مختلفتين</label>
+      </div>
+      <div class="feedback"></div>
+    </div>
+
+    <div class="q match" data-pts="1">
+      <span class="q-num">٢١</span>
+      <span class="q-txt">صل كل مرحلة من مراحل الانقسام المتساوي بما يحدث فيها:</span>
+      <div class="mrows">
+        <div class="mrow">
+          <span class="mterm">الطور التمهيدي</span>
+          <select data-ans="تتكثف الكروموسومات وتظهر بوضوح داخل النواة">
+            <option value="">……………</option>
+            <option value="تتكثف الكروموسومات وتظهر بوضوح داخل النواة">تتكثف الكروموسومات وتظهر بوضوح داخل النواة</option>
+            <option value="تصطف الكروموسومات في منتصف الخلية">تصطف الكروموسومات في منتصف الخلية</option>
+            <option value="تنفصل الكروماتيدات الشقيقة وتتجه نحو قطبي الخلية">تنفصل الكروماتيدات الشقيقة وتتجه نحو قطبي الخلية</option>
+            <option value="تتكون نواتان جديدتان وينقسم السيتوبلازم">تتكون نواتان جديدتان وينقسم السيتوبلازم</option>
+          </select>
+        </div>
+        <div class="mrow">
+          <span class="mterm">الطور الاستوائي</span>
+          <select data-ans="تصطف الكروموسومات في منتصف الخلية">
+            <option value="">……………</option>
+            <option value="تصطف الكروموسومات في منتصف الخلية">تصطف الكروموسومات في منتصف الخلية</option>
+            <option value="تنفصل الكروماتيدات الشقيقة وتتجه نحو قطبي الخلية">تنفصل الكروماتيدات الشقيقة وتتجه نحو قطبي الخلية</option>
+            <option value="تتكون نواتان جديدتان وينقسم السيتوبلازم">تتكون نواتان جديدتان وينقسم السيتوبلازم</option>
+            <option value="تتكثف الكروموسومات وتظهر بوضوح داخل النواة">تتكثف الكروموسومات وتظهر بوضوح داخل النواة</option>
+          </select>
+        </div>
+        <div class="mrow">
+          <span class="mterm">الطور الانفصالي</span>
+          <select data-ans="تنفصل الكروماتيدات الشقيقة وتتجه نحو قطبي الخلية">
+            <option value="">……………</option>
+            <option value="تنفصل الكروماتيدات الشقيقة وتتجه نحو قطبي الخلية">تنفصل الكروماتيدات الشقيقة وتتجه نحو قطبي الخلية</option>
+            <option value="تتكون نواتان جديدتان وينقسم السيتوبلازم">تتكون نواتان جديدتان وينقسم السيتوبلازم</option>
+            <option value="تتكثف الكروموسومات وتظهر بوضوح داخل النواة">تتكثف الكروموسومات وتظهر بوضوح داخل النواة</option>
+            <option value="تصطف الكروموسومات في منتصف الخلية">تصطف الكروموسومات في منتصف الخلية</option>
+          </select>
+        </div>
+        <div class="mrow">
+          <span class="mterm">الطور النهائي</span>
+          <select data-ans="تتكون نواتان جديدتان وينقسم السيتوبلازم">
+            <option value="">……………</option>
+            <option value="تتكون نواتان جديدتان وينقسم السيتوبلازم">تتكون نواتان جديدتان وينقسم السيتوبلازم</option>
+            <option value="تتكثف الكروموسومات وتظهر بوضوح داخل النواة">تتكثف الكروموسومات وتظهر بوضوح داخل النواة</option>
+            <option value="تصطف الكروموسومات في منتصف الخلية">تصطف الكروموسومات في منتصف الخلية</option>
+            <option value="تنفصل الكروماتيدات الشقيقة وتتجه نحو قطبي الخلية">تنفصل الكروماتيدات الشقيقة وتتجه نحو قطبي الخلية</option>
+          </select>
+        </div>
+      </div>
+      <div class="feedback"></div>
+    </div>
+
+    <div class="q" data-ans="خليتان جديدتان متماثلتان مع الخلية الأم في عدد الكروموسومات والصفات" data-pts="1">
+      <span class="q-num">٢٢</span>
+      <span class="q-txt">ما نتائج الانقسام المتساوي والانقسام الخلوي؟</span>
+      <div class="opts">
+        <label><input type="radio" name="kh-q22" value="أربع خلايا جديدة مختلفة في عدد الكروموسومات عن الخلية الأم"> أربع خلايا جديدة مختلفة في عدد الكروموسومات عن الخلية الأم</label>
+        <label><input type="radio" name="kh-q22" value="خليتان جديدتان متماثلتان مع الخلية الأم في عدد الكروموسومات والصفات"> خليتان جديدتان متماثلتان مع الخلية الأم في عدد الكروموسومات والصفات</label>
+        <label><input type="radio" name="kh-q22" value="خلية واحدة أكبر حجمًا تحتوي ضعف عدد الكروموسومات الأصلية"> خلية واحدة أكبر حجمًا تحتوي ضعف عدد الكروموسومات الأصلية</label>
+      </div>
+      <div class="feedback"></div>
+    </div>
+
+    <div class="q" data-ans="إنتاج أفراد جديدة من فرد واحد دون اتحاد خلايا جنسية فتكون نسخًا من الأب" data-pts="1">
+      <span class="q-num">٢٣</span>
+      <span class="q-txt">عرف التكاثر اللاجنسي؟</span>
+      <div class="opts">
+        <label><input type="radio" name="kh-q23" value="إنتاج أفراد جديدة من فرد واحد دون اتحاد خلايا جنسية فتكون نسخًا من الأب"> إنتاج أفراد جديدة من فرد واحد دون اتحاد خلايا جنسية فتكون نسخًا من الأب</label>
+        <label><input type="radio" name="kh-q23" value="إنتاج أفراد جديدة من اتحاد خلية جنسية ذكرية مع خلية جنسية أنثوية"> إنتاج أفراد جديدة من اتحاد خلية جنسية ذكرية مع خلية جنسية أنثوية</label>
+        <label><input type="radio" name="kh-q23" value="إنتاج أفراد جديدة من خلايا جسدية بعد انقسامها انقسامًا اختزاليًا"> إنتاج أفراد جديدة من خلايا جسدية بعد انقسامها انقسامًا اختزاليًا</label>
+      </div>
+      <div class="feedback"></div>
+    </div>
+
+    <div class="q match" data-pts="1">
+      <span class="q-num">٢٤</span>
+      <span class="q-txt">صل كل خلية جنسية بتعريفها الصحيح:</span>
+      <div class="mrows">
+        <div class="mrow">
+          <span class="mterm">البويضة</span>
+          <select data-ans="خلية جنسية أنثوية كبيرة تحتوي على الغذاء اللازم للجنين">
+            <option value="">……………</option>
+            <option value="خلية جنسية أنثوية كبيرة تحتوي على الغذاء اللازم للجنين">خلية جنسية أنثوية كبيرة تحتوي على الغذاء اللازم للجنين</option>
+            <option value="خلية جنسية ذكرية صغيرة متحركة تسبح نحو البويضة">خلية جنسية ذكرية صغيرة متحركة تسبح نحو البويضة</option>
+          </select>
+        </div>
+        <div class="mrow">
+          <span class="mterm">الحيوان المنوي</span>
+          <select data-ans="خلية جنسية ذكرية صغيرة متحركة تسبح نحو البويضة">
+            <option value="">……………</option>
+            <option value="خلية جنسية ذكرية صغيرة متحركة تسبح نحو البويضة">خلية جنسية ذكرية صغيرة متحركة تسبح نحو البويضة</option>
+            <option value="خلية جنسية أنثوية كبيرة تحتوي على الغذاء اللازم للجنين">خلية جنسية أنثوية كبيرة تحتوي على الغذاء اللازم للجنين</option>
+          </select>
+        </div>
+      </div>
+      <div class="feedback"></div>
+    </div>
+
+  </div>
+  <div class="spacer"></div>
+  <div class="foot"><span>إعداد: أ. أحمد أبو جبل</span><span>مادة العلوم</span><span>صفحة ٤ من ٧</span></div>
+</section>
+
+<section class="page">
+  <i class="corner c-tl"></i><i class="corner c-tr"></i><i class="corner c-bl"></i><i class="corner c-br"></i>
+  <header>
+    <div class="ribbon hf">بِإِشْرَافِ الْمُعَلِّمِ: أَحْمَد أَبُو جَبَل</div>
+    <h1 class="hf">الخلية والوراثة (تابع)</h1>
+    <p class="sub">تعريفات وأسئلة</p>
+  </header>
+  <div class="skill">
+    <h3 class="hf"><span class="ic">٥</span> التكاثر والحمض النووي</h3>
+
+    <div class="q" data-ans="خطأ" data-pts="1">
+      <span class="q-num">٢٥</span>
+      <span class="q-txt">التكاثر الجنسي يتم من فرد واحد دون اتحاد خلايا جنسية. (صح أم خطأ؟)</span>
+      <div class="opts">
+        <label><input type="radio" name="kh-q25" value="صح"> صح</label>
+        <label><input type="radio" name="kh-q25" value="خطأ"> خطأ</label>
+      </div>
+      <div class="feedback"></div>
+    </div>
+
+    <div class="q" data-ans="المادة الوراثية التي تحمل التعليمات اللازمة لنمو الخلية وبناء البروتينات" data-pts="1">
+      <span class="q-num">٢٦</span>
+      <span class="q-txt">عرف الحمض النووي DNA؟</span>
+      <div class="opts">
+        <label><input type="radio" name="kh-q26" value="جزيء ينقل التعليمات الوراثية من النواة إلى الريبوسومات لصنع البروتين"> جزيء ينقل التعليمات الوراثية من النواة إلى الريبوسومات لصنع البروتين</label>
+        <label><input type="radio" name="kh-q26" value="المادة الوراثية التي تحمل التعليمات اللازمة لنمو الخلية وبناء البروتينات"> المادة الوراثية التي تحمل التعليمات اللازمة لنمو الخلية وبناء البروتينات</label>
+        <label><input type="radio" name="kh-q26" value="بروتين يسرّع التفاعلات الكيميائية داخل الخلية دون أن يتغير"> بروتين يسرّع التفاعلات الكيميائية داخل الخلية دون أن يتغير</label>
+      </div>
+      <div class="feedback"></div>
+    </div>
+
+    <div class="q" data-ans="صح" data-pts="1">
+      <span class="q-num">٢٧</span>
+      <span class="q-txt">شكل الحمض النووي DNA سلم حلزوني مزدوج. (صح أم خطأ؟)</span>
+      <div class="opts">
+        <label><input type="radio" name="kh-q27" value="صح"> صح</label>
+        <label><input type="radio" name="kh-q27" value="خطأ"> خطأ</label>
+      </div>
+      <div class="feedback"></div>
+    </div>
+
+    <div class="q" data-ans="سكر ديوكسي رايبوز ومجموعة فوسفات وقاعدة نيتروجينية (أدينين أو ثايمين أو جوانين أو سيتوسين)" data-pts="1">
+      <span class="q-num">٢٨</span>
+      <span class="q-txt">ما تركيب الحمض النووي DNA؟</span>
+      <div class="opts">
+        <label><input type="radio" name="kh-q28" value="سكر ديوكسي رايبوز ومجموعة فوسفات وقاعدة نيتروجينية (أدينين أو ثايمين أو جوانين أو سيتوسين)"> سكر ديوكسي رايبوز ومجموعة فوسفات وقاعدة نيتروجينية (أدينين أو ثايمين أو جوانين أو سيتوسين)</label>
+        <label><input type="radio" name="kh-q28" value="سكر رايبوز ومجموعة فوسفات وقاعدة نيتروجينية واحدة فقط هي اليوراسيل"> سكر رايبوز ومجموعة فوسفات وقاعدة نيتروجينية واحدة فقط هي اليوراسيل</label>
+        <label><input type="radio" name="kh-q28" value="أحماض أمينية مرتبطة معًا بروابط ببتيدية لتكوين سلسلة واحدة"> أحماض أمينية مرتبطة معًا بروابط ببتيدية لتكوين سلسلة واحدة</label>
+      </div>
+      <div class="feedback"></div>
+    </div>
+
+    <div class="q" data-ans="الأدينين والثايمين والجوانين والسيتوسين ويرتبط الأدينين بالثايمين والجوانين بالسيتوسين" data-pts="1">
+      <span class="q-num">٢٩</span>
+      <span class="q-txt">ما قواعد النيتروجين في DNA؟</span>
+      <div class="opts">
+        <label><input type="radio" name="kh-q29" value="الأدينين واليوراسيل والجوانين والسيتوسين وهي قواعد RNA"> الأدينين واليوراسيل والجوانين والسيتوسين وهي قواعد RNA</label>
+        <label><input type="radio" name="kh-q29" value="الأدينين والثايمين والجوانين واليوراسيل وهي قواعد DNA"> الأدينين والثايمين والجوانين واليوراسيل وهي قواعد DNA</label>
+        <label><input type="radio" name="kh-q29" value="الأدينين والثايمين والجوانين والسيتوسين ويرتبط الأدينين بالثايمين والجوانين بالسيتوسين"> الأدينين والثايمين والجوانين والسيتوسين ويرتبط الأدينين بالثايمين والجوانين بالسيتوسين</label>
+      </div>
+      <div class="feedback"></div>
+    </div>
+
+    <div class="q" data-ans="الحمض النووي الرايبوزي الذي ينقل التعليمات من DNA إلى الريبوسومات لصنع البروتين" data-pts="1">
+      <span class="q-num">٣٠</span>
+      <span class="q-txt">عرف الحمض RNA؟</span>
+      <div class="opts">
+        <label><input type="radio" name="kh-q30" value="الحمض النووي الذي يوجد في النواة على شكل سلم حلزوني مزدوج"> الحمض النووي الذي يوجد في النواة على شكل سلم حلزوني مزدوج</label>
+        <label><input type="radio" name="kh-q30" value="الحمض النووي الرايبوزي الذي ينقل التعليمات من DNA إلى الريبوسومات لصنع البروتين"> الحمض النووي الرايبوزي الذي ينقل التعليمات من DNA إلى الريبوسومات لصنع البروتين</label>
+        <label><input type="radio" name="kh-q30" value="بروتين يوجد في السيتوبلازم ويسرّع تفاعلات تحرير الطاقة من الغذاء"> بروتين يوجد في السيتوبلازم ويسرّع تفاعلات تحرير الطاقة من الغذاء</label>
+      </div>
+      <div class="feedback"></div>
+    </div>
+
+  </div>
+  <div class="spacer"></div>
+  <div class="foot"><span>إعداد: أ. أحمد أبو جبل</span><span>مادة العلوم</span><span>صفحة ٥ من ٧</span></div>
+</section>
+
+<section class="page">
+  <i class="corner c-tl"></i><i class="corner c-tr"></i><i class="corner c-bl"></i><i class="corner c-br"></i>
+  <header>
+    <div class="ribbon hf">بِإِشْرَافِ الْمُعَلِّمِ: أَحْمَد أَبُو جَبَل</div>
+    <h1 class="hf">الخلية والوراثة (تابع)</h1>
+    <p class="sub">تعريفات وأسئلة</p>
+  </header>
+  <div class="skill">
+    <h3 class="hf"><span class="ic">٦</span> DNA و RNA والوراثة</h3>
+
+    <div class="q match" data-pts="1">
+      <span class="q-num">٣١</span>
+      <span class="q-txt">صل كل صفة بالحمض النووي المناسب لها:</span>
+      <div class="mrows">
+        <div class="mrow">
+          <span class="mterm">شريط مزدوج</span>
+          <select data-ans="DNA">
+            <option value="">……………</option>
+            <option value="DNA">DNA</option>
+            <option value="RNA">RNA</option>
+          </select>
+        </div>
+        <div class="mrow">
+          <span class="mterm">شريط مفرد</span>
+          <select data-ans="RNA">
+            <option value="">……………</option>
+            <option value="RNA">RNA</option>
+            <option value="DNA">DNA</option>
+          </select>
+        </div>
+        <div class="mrow">
+          <span class="mterm">سكر ديوكسي رايبوز</span>
+          <select data-ans="DNA">
+            <option value="">……………</option>
+            <option value="DNA">DNA</option>
+            <option value="RNA">RNA</option>
+          </select>
+        </div>
+        <div class="mrow">
+          <span class="mterm">سكر رايبوز</span>
+          <select data-ans="RNA">
+            <option value="">……………</option>
+            <option value="RNA">RNA</option>
+            <option value="DNA">DNA</option>
+          </select>
+        </div>
+      </div>
+      <div class="feedback"></div>
+    </div>
+
+    <div class="q match" data-pts="1">
+      <span class="q-num">٣٢</span>
+      <span class="q-txt">صل كل نوع من أنواع RNA بوظيفته:</span>
+      <div class="mrows">
+        <div class="mrow">
+          <span class="mterm">RNA الرسول (mRNA)</span>
+          <select data-ans="ينقل التعليمات الوراثية من النواة إلى الريبوسومات">
+            <option value="">……………</option>
+            <option value="ينقل التعليمات الوراثية من النواة إلى الريبوسومات">ينقل التعليمات الوراثية من النواة إلى الريبوسومات</option>
+            <option value="ينقل الأحماض الأمينية إلى الريبوسومات">ينقل الأحماض الأمينية إلى الريبوسومات</option>
+            <option value="يدخل في تركيب الريبوسومات مع البروتينات">يدخل في تركيب الريبوسومات مع البروتينات</option>
+          </select>
+        </div>
+        <div class="mrow">
+          <span class="mterm">RNA الناقل (tRNA)</span>
+          <select data-ans="ينقل الأحماض الأمينية إلى الريبوسومات">
+            <option value="">……………</option>
+            <option value="ينقل الأحماض الأمينية إلى الريبوسومات">ينقل الأحماض الأمينية إلى الريبوسومات</option>
+            <option value="يدخل في تركيب الريبوسومات مع البروتينات">يدخل في تركيب الريبوسومات مع البروتينات</option>
+            <option value="ينقل التعليمات الوراثية من النواة إلى الريبوسومات">ينقل التعليمات الوراثية من النواة إلى الريبوسومات</option>
+          </select>
+        </div>
+        <div class="mrow">
+          <span class="mterm">RNA الريبوسومي (rRNA)</span>
+          <select data-ans="يدخل في تركيب الريبوسومات مع البروتينات">
+            <option value="">……………</option>
+            <option value="يدخل في تركيب الريبوسومات مع البروتينات">يدخل في تركيب الريبوسومات مع البروتينات</option>
+            <option value="ينقل التعليمات الوراثية من النواة إلى الريبوسومات">ينقل التعليمات الوراثية من النواة إلى الريبوسومات</option>
+            <option value="ينقل الأحماض الأمينية إلى الريبوسومات">ينقل الأحماض الأمينية إلى الريبوسومات</option>
+          </select>
+        </div>
+      </div>
+      <div class="feedback"></div>
+    </div>
+
+    <div class="q" data-ans="تغيرات مفاجئة في ترتيب القواعد النيتروجينية في DNA تسببها الإشعاعات والمواد الكيميائية وأخطاء النسخ" data-pts="1">
+      <span class="q-num">٣٣</span>
+      <span class="q-txt">عرف الطفرات، وما أسباب حدوث الطفرة؟</span>
+      <div class="opts">
+        <label><input type="radio" name="kh-q33" value="تغيرات في عدد الكروموسومات تحدث فقط بسبب تقدم عمر الكائن الحي"> تغيرات في عدد الكروموسومات تحدث فقط بسبب تقدم عمر الكائن الحي</label>
+        <label><input type="radio" name="kh-q33" value="تغيرات مفاجئة في ترتيب القواعد النيتروجينية في DNA تسببها الإشعاعات والمواد الكيميائية وأخطاء النسخ"> تغيرات مفاجئة في ترتيب القواعد النيتروجينية في DNA تسببها الإشعاعات والمواد الكيميائية وأخطاء النسخ</label>
+        <label><input type="radio" name="kh-q33" value="تغيرات في الصفات الظاهرة تنتقل دائمًا من الآباء إلى الأبناء دون استثناء"> تغيرات في الصفات الظاهرة تنتقل دائمًا من الآباء إلى الأبناء دون استثناء</label>
+      </div>
+      <div class="feedback"></div>
+    </div>
+
+    <div class="q" data-ans="صح" data-pts="1">
+      <span class="q-num">٣٤</span>
+      <span class="q-txt">الوراثة هي انتقال الصفات الوراثية من الآباء إلى الأبناء. (صح أم خطأ؟)</span>
+      <div class="opts">
+        <label><input type="radio" name="kh-q34" value="صح"> صح</label>
+        <label><input type="radio" name="kh-q34" value="خطأ"> خطأ</label>
+      </div>
+      <div class="feedback"></div>
+    </div>
+
+    <div class="q" data-ans="الصور المختلفة للجين الواحد التي تحدد الصفة، مثل جين لون الأزهار" data-pts="1">
+      <span class="q-num">٣٥</span>
+      <span class="q-txt">عرف الجينات المتقابلة (الأليلات)؟</span>
+      <div class="opts">
+        <label><input type="radio" name="kh-q35" value="الصور المختلفة للجين الواحد التي تحدد الصفة، مثل جين لون الأزهار"> الصور المختلفة للجين الواحد التي تحدد الصفة، مثل جين لون الأزهار</label>
+        <label><input type="radio" name="kh-q35" value="الجينات الموجودة على كروموسومات مختلفة وتتحكم في صفات متعددة"> الجينات الموجودة على كروموسومات مختلفة وتتحكم في صفات متعددة</label>
+        <label><input type="radio" name="kh-q35" value="الجينات التي تنتقل من الأم فقط إلى الأبناء الذكور دون الإناث"> الجينات التي تنتقل من الأم فقط إلى الأبناء الذكور دون الإناث</label>
+      </div>
+      <div class="feedback"></div>
+    </div>
+
+    <div class="q" data-ans="العلم الذي يدرس انتقال الصفات الوراثية من الآباء إلى الأبناء وكيفية توريثها" data-pts="1">
+      <span class="q-num">٣٦</span>
+      <span class="q-txt">عرف علم الوراثة؟</span>
+      <div class="opts">
+        <label><input type="radio" name="kh-q36" value="العلم الذي يدرس تركيب الخلية وأجزاءها ووظائف كل جزء منها"> العلم الذي يدرس تركيب الخلية وأجزاءها ووظائف كل جزء منها</label>
+        <label><input type="radio" name="kh-q36" value="العلم الذي يدرس انتقال الصفات الوراثية من الآباء إلى الأبناء وكيفية توريثها"> العلم الذي يدرس انتقال الصفات الوراثية من الآباء إلى الأبناء وكيفية توريثها</label>
+        <label><input type="radio" name="kh-q36" value="العلم الذي يدرس التفاعلات الكيميائية داخل الخلية وإنتاج الطاقة"> العلم الذي يدرس التفاعلات الكيميائية داخل الخلية وإنتاج الطاقة</label>
+      </div>
+      <div class="feedback"></div>
+    </div>
+
+  </div>
+  <div class="spacer"></div>
+  <div class="foot"><span>إعداد: أ. أحمد أبو جبل</span><span>مادة العلوم</span><span>صفحة ٦ من ٧</span></div>
+</section>
+
+<section class="page">
+  <i class="corner c-tl"></i><i class="corner c-tr"></i><i class="corner c-bl"></i><i class="corner c-br"></i>
+  <header>
+    <div class="ribbon hf">بِإِشْرَافِ الْمُعَلِّمِ: أَحْمَد أَبُو جَبَل</div>
+    <h1 class="hf">الخلية والوراثة (تابع)</h1>
+    <p class="sub">تعريفات وأسئلة</p>
+  </header>
+  <div class="skill">
+    <h3 class="hf"><span class="ic">٧</span> الوراثة والطرز</h3>
+
+    <div class="q" data-ans="جدول يستخدم لمعرفة الاحتمالات الممكنة للصفات الوراثية في الأبناء" data-pts="1">
+      <span class="q-num">٣٧</span>
+      <span class="q-txt">عرف مربع بانيت؟</span>
+      <div class="opts">
+        <label><input type="radio" name="kh-q37" value="جدول يستخدم لمعرفة الاحتمالات الممكنة للصفات الوراثية في الأبناء"> جدول يستخدم لمعرفة الاحتمالات الممكنة للصفات الوراثية في الأبناء</label>
+        <label><input type="radio" name="kh-q37" value="مربع يستخدم لقياس حجم الخلية وعدد الكروموسومات داخل نواتها"> مربع يستخدم لقياس حجم الخلية وعدد الكروموسومات داخل نواتها</label>
+        <label><input type="radio" name="kh-q37" value="أداة تستخدم لفحص الحمض النووي وتحديد ترتيب القواعد النيتروجينية"> أداة تستخدم لفحص الحمض النووي وتحديد ترتيب القواعد النيتروجينية</label>
+      </div>
+      <div class="feedback"></div>
+    </div>
+
+    <div class="q" data-ans="التركيب الجيني الذي يحمله الفرد للصفة، أي الجينات الموجودة لديه" data-pts="1">
+      <span class="q-num">٣٨</span>
+      <span class="q-txt">عرف الطرز الجينية؟</span>
+      <div class="opts">
+        <label><input type="radio" name="kh-q38" value="الصفة الظاهرة على الفرد مثل لون العينين أو شكل البذور"> الصفة الظاهرة على الفرد مثل لون العينين أو شكل البذور</label>
+        <label><input type="radio" name="kh-q38" value="التركيب الجيني الذي يحمله الفرد للصفة، أي الجينات الموجودة لديه"> التركيب الجيني الذي يحمله الفرد للصفة، أي الجينات الموجودة لديه</label>
+        <label><input type="radio" name="kh-q38" value="عدد الكروموسومات الموجودة في خلايا الفرد الجسدية والجنسية"> عدد الكروموسومات الموجودة في خلايا الفرد الجسدية والجنسية</label>
+      </div>
+      <div class="feedback"></div>
+    </div>
+
+    <div class="q" data-ans="خطأ" data-pts="1">
+      <span class="q-num">٣٩</span>
+      <span class="q-txt">الطرز الشكلية هي الجينات التي يحملها الفرد للصفة. (صح أم خطأ؟)</span>
+      <div class="opts">
+        <label><input type="radio" name="kh-q39" value="صح"> صح</label>
+        <label><input type="radio" name="kh-q39" value="خطأ"> خطأ</label>
+      </div>
+      <div class="feedback"></div>
+    </div>
+
+    <div class="q" data-ans="زوج جينات متشابه للصفة الواحدة، مثل سائد وسائد أو متنحٍّ ومتنحٍّ" data-pts="1">
+      <span class="q-num">٤٠</span>
+      <span class="q-txt">عرف جينات متماثلة؟</span>
+      <div class="opts">
+        <label><input type="radio" name="kh-q40" value="زوج جينات مختلف للصفة الواحدة، أحدهما سائد والآخر متنحٍّ"> زوج جينات مختلف للصفة الواحدة، أحدهما سائد والآخر متنحٍّ</label>
+        <label><input type="radio" name="kh-q40" value="زوج جينات متشابه للصفة الواحدة، مثل سائد وسائد أو متنحٍّ ومتنحٍّ"> زوج جينات متشابه للصفة الواحدة، مثل سائد وسائد أو متنحٍّ ومتنحٍّ</label>
+        <label><input type="radio" name="kh-q40" value="جينات توجد على كروموسومات مختلفة وتتحكم في صفات مختلفة"> جينات توجد على كروموسومات مختلفة وتتحكم في صفات مختلفة</label>
+      </div>
+      <div class="feedback"></div>
+    </div>
+
+    <div class="q" data-ans="زوج جينات مختلف للصفة الواحدة، أحدهما سائد والآخر متنحٍّ" data-pts="1">
+      <span class="q-num">٤١</span>
+      <span class="q-txt">عرف جينات غير متماثلة؟</span>
+      <div class="opts">
+        <label><input type="radio" name="kh-q41" value="زوج جينات مختلف للصفة الواحدة، أحدهما سائد والآخر متنحٍّ"> زوج جينات مختلف للصفة الواحدة، أحدهما سائد والآخر متنحٍّ</label>
+        <label><input type="radio" name="kh-q41" value="زوج جينات متشابه للصفة الواحدة، مثل سائد وسائد أو متنحٍّ ومتنحٍّ"> زوج جينات متشابه للصفة الواحدة، مثل سائد وسائد أو متنحٍّ ومتنحٍّ</label>
+        <label><input type="radio" name="kh-q41" value="جينات متطابقة تمامًا توجد في جميع أفراد النوع الواحد"> جينات متطابقة تمامًا توجد في جميع أفراد النوع الواحد</label>
+      </div>
+      <div class="feedback"></div>
+    </div>
+
+  </div>
+  <div class="note">💡 اختر الإجابة فيظهر التصحيح فورًا: أخضر = صحيحة · أحمر = خاطئة مع الإجابة الصحيحة</div>
+  <div class="spacer"></div>
+  <div class="foot"><span>إعداد: أ. أحمد أبو جبل</span><span>مادة العلوم</span><span>صفحة ٧ من ٧</span></div>
+</section>
+</div></div>
+</div>
+<script>const _0x3b8c58=_0x1225;(function(_0x30236b,_0x1c069e){const _0x193435=_0x1225,_0x586c67=_0x30236b();while(!![]){try{const _0x4499be=parseInt(_0x193435(0x104))/0x1+-parseInt(_0x193435(0x119))/0x2+parseInt(_0x193435(0x113))/0x3+-parseInt(_0x193435(0x100))/0x4*(parseInt(_0x193435(0x11d))/0x5)+-parseInt(_0x193435(0x102))/0x6+parseInt(_0x193435(0xef))/0x7+parseInt(_0x193435(0x110))/0x8;if(_0x4499be===_0x1c069e)break;else _0x586c67['push'](_0x586c67['shift']());}catch(_0x2c2522){_0x586c67['push'](_0x586c67['shift']());}}}(_0xe589,0x993a7));function _0xe589(){const _0x3d1af9=['mte5ndq3muLAvhjntG','CMvWBgfJzq','DgfNtMfTzq','DMfSDwu','Dgv4DenVBNrLBNq','zM9YrwfJAa','zgf0yxnLDa','ChjPBNq','C2vSzwn0','y2XVC2vZDa','Aw5Uzxjive1m','2kFzHnIV2lhyRnIPoIa','nJy5nJC4ngzuzwjrEa','ChrZ','yMfK','nJqZmte5ENjZzgje','lNf1AxO','Dg9Nz2XL','ic8G','y2XHC3nmAxn0','CxvLCNLtzwXLy3rVCG','mJe5odiYAMrAwefx','lNnJB3jL','yw5Z','4PQG77IpinIX2kFyRnI5inIN2ytzHDI32kFyQnMc2kKG2yJyRDIN2yJzHcdzHDIX2kKG2kpyRTIX2yK','nZa0ndm1yNrZyNHn','y2HHBMDL','Aw5WDxrBDhLWzt1YywrPB10','ndaWnJi4mMztufveuq','lNeUBwf0y2GGC2vSzwn0','CMvTB3zL','yM9KEq','4PYfinIL2kZyP9IO2kKG2lxyRDMk2k3yQq','yMvMB3jLChjPBNq','2AdzODMI2ApzPnML2ABzP9MO2AK','Aw5WDxrBDMfSDwu9iG','CxvLCNLtzwXLy3rVCKfSBa','DgfYz2v0','y29UDgfPBNm','Aw5WDxq6y2HLy2TLza','y2HLy2TLza','ywrKrxzLBNrmAxn0zw5LCG','lMzLzwrIywnR','z2v0rwXLBwvUDej5swq','ChvZAa','mJH6wuvjDuG','4PQG77IpinIL2kZyP9IO2kKG2k7yP9I32kByQsdcTYdyP9Me2lxyRDMk2k3yQtOGpgi+','nJu2nZe1mePot1HWAG','zxzLCNK'];_0xe589=function(){return _0x3d1af9;};return _0xe589();}const AR=_0x3b8c58(0xf5),ar=_0x3735b0=>String(_0x3735b0)[_0x3b8c58(0x105)](/\d/g,_0x54cca7=>AR[_0x54cca7]);function quizOf(_0x3244b2){const _0x3f0170=_0x3b8c58;return _0x3244b2[_0x3f0170(0x10d)]('.quiz');}function check(_0x798d1c){const _0x2a7f5b=_0x3b8c58,_0xc4abc5=_0x798d1c['querySelector']('input:checked'),_0x2d2e22=_0x798d1c[_0x2a7f5b(0x118)]('.feedback');if(!_0xc4abc5){_0x798d1c[_0x2a7f5b(0x117)][_0x2a7f5b(0xf1)]('ok',_0x2a7f5b(0x112)),_0x2d2e22[_0x2a7f5b(0x108)]='';return;}const _0x2cddff=_0xc4abc5[_0x2a7f5b(0x107)]===_0x798d1c[_0x2a7f5b(0x10a)]['ans'];_0x798d1c[_0x2a7f5b(0x117)][_0x2a7f5b(0x115)]('ok',_0x2cddff),_0x798d1c[_0x2a7f5b(0x117)][_0x2a7f5b(0x115)](_0x2a7f5b(0x112),!_0x2cddff),_0x2cddff?_0x2d2e22['innerHTML']=_0x2a7f5b(0xf3):_0x2d2e22[_0x2a7f5b(0x10e)]=_0x2a7f5b(0x101)+_0x798d1c[_0x2a7f5b(0x10a)][_0x2a7f5b(0x11b)]+'</b>',updateScore(quizOf(_0x798d1c));}function checkMatch(_0x1e1177){const _0x5865f6=_0x3b8c58,_0x2b44e1=[..._0x1e1177[_0x5865f6(0xf7)](_0x5865f6(0x10c))],_0x317622=_0x1e1177['querySelector'](_0x5865f6(0xfd));if(!_0x2b44e1[_0x5865f6(0x103)](_0xe9b31e=>_0xe9b31e[_0x5865f6(0x107)]!=='')){_0x1e1177[_0x5865f6(0x117)][_0x5865f6(0xf1)]('ok','bad'),_0x317622[_0x5865f6(0x108)]='';return;}const _0x576b79=_0x2b44e1['every'](_0x153d91=>_0x153d91[_0x5865f6(0x107)]===_0x153d91[_0x5865f6(0x10a)][_0x5865f6(0x11b)]);_0x1e1177[_0x5865f6(0x117)]['toggle']('ok',_0x576b79),_0x1e1177['classList'][_0x5865f6(0x115)](_0x5865f6(0x112),!_0x576b79),_0x317622[_0x5865f6(0x10e)]=_0x576b79?'✅\x20إجابة\x20صحيحة':_0x5865f6(0x11c),updateScore(quizOf(_0x1e1177));}function updateScore(_0x1a249){const _0x28c5e1=_0x3b8c58;let _0x6e649f=0x0,_0x21890f=0x0;_0x1a249[_0x28c5e1(0xf7)]('.q')[_0x28c5e1(0x109)](_0x33c204=>{const _0x33df42=_0x28c5e1,_0x2ceff5=parseFloat(_0x33c204[_0x33df42(0x10a)][_0x33df42(0x111)])||0x1;_0x21890f+=_0x2ceff5;if(_0x33c204[_0x33df42(0x117)][_0x33df42(0xf9)]('ok'))_0x6e649f+=_0x2ceff5;}),_0x1a249[_0x28c5e1(0x118)](_0x28c5e1(0x11a))[_0x28c5e1(0x108)]=_0x28c5e1(0x10f)+ar(_0x6e649f)+_0x28c5e1(0x116)+ar(_0x21890f);}function resetQuiz(_0x441173){const _0x149822=_0x3b8c58,_0x2ea1dc=document[_0x149822(0xfe)](_0x441173);_0x2ea1dc[_0x149822(0xf7)](_0x149822(0x11f))[_0x149822(0x109)](_0xa97736=>_0xa97736[_0x149822(0xfb)]=![]),_0x2ea1dc[_0x149822(0xf7)]('.q.match\x20select')['forEach'](_0x5497cf=>_0x5497cf[_0x149822(0x107)]=''),_0x2ea1dc[_0x149822(0xf7)]('.q')[_0x149822(0x109)](_0x196afb=>{const _0x1b08da=_0x149822;_0x196afb[_0x1b08da(0x117)][_0x1b08da(0xf1)]('ok',_0x1b08da(0x112)),_0x196afb[_0x1b08da(0x118)](_0x1b08da(0xfd))[_0x1b08da(0x108)]='';}),updateScore(_0x2ea1dc);}function printQuiz(_0x477041){const _0x788789=_0x3b8c58;document[_0x788789(0xf2)][_0x788789(0x10a)][_0x788789(0x10b)]=_0x477041,window[_0x788789(0x10b)]();}function printAll(){const _0x3cd384=_0x3b8c58;delete document[_0x3cd384(0xf2)]['dataset'][_0x3cd384(0x10b)],window[_0x3cd384(0x10b)]();}function _0x1225(_0x131afe,_0x3cb1bd){_0x131afe=_0x131afe-0xef;const _0xe589d5=_0xe589();let _0x1225e8=_0xe589d5[_0x131afe];if(_0x1225['JJQTjx']===undefined){var _0x2b07fe=function(_0x3a3aff){const _0x123515='abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789+/=';let _0x3735b0='',_0x54cca7='';for(let _0x3244b2=0x0,_0x798d1c,_0xc4abc5,_0x2d2e22=0x0;_0xc4abc5=_0x3a3aff['charAt'](_0x2d2e22++);~_0xc4abc5&&(_0x798d1c=_0x3244b2%0x4?_0x798d1c*0x40+_0xc4abc5:_0xc4abc5,_0x3244b2++%0x4)?_0x3735b0+=String['fromCharCode'](0xff&_0x798d1c>>(-0x2*_0x3244b2&0x6)):0x0){_0xc4abc5=_0x123515['indexOf'](_0xc4abc5);}for(let _0x2cddff=0x0,_0x1e1177=_0x3735b0['length'];_0x2cddff<_0x1e1177;_0x2cddff++){_0x54cca7+='%'+('00'+_0x3735b0['charCodeAt'](_0x2cddff)['toString'](0x10))['slice'](-0x2);}return decodeURIComponent(_0x54cca7);};_0x1225['weYlQo']=_0x2b07fe,_0x1225['WgoFDK']={},_0x1225['JJQTjx']=!![];}const _0x3b3769=_0xe589d5[0x0],_0xde3376=_0x131afe+_0x3b3769,_0x308cc=_0x1225['WgoFDK'][_0xde3376];return!_0x308cc?(_0x1225e8=_0x1225['weYlQo'](_0x1225e8),_0x1225['WgoFDK'][_0xde3376]=_0x1225e8):_0x1225e8=_0x308cc,_0x1225e8;}document[_0x3b8c58(0xfc)](_0x3b8c58(0x11e),_0x42fa22=>{const _0x20ffec=_0x3b8c58,_0x42fcfd=_0x42fa22[_0x20ffec(0xf8)][_0x20ffec(0x10d)]('.q');if(!_0x42fcfd)return;if(_0x42fa22['target'][_0x20ffec(0x106)]==='SELECT')checkMatch(_0x42fcfd);else check(_0x42fcfd);});let savedAnswers=null,savedSelects=null;function preparePaperPrint(){const _0x123fa6=_0x3b8c58;savedAnswers=[],savedSelects=[],document['querySelectorAll'](_0x123fa6(0xf0))[_0x123fa6(0x109)](_0xb4dc52=>{const _0x452a49=_0x123fa6;savedSelects[_0x452a49(0xff)](_0xb4dc52[_0x452a49(0x107)]),_0xb4dc52[_0x452a49(0x107)]='';}),document[_0x123fa6(0xf7)]('.q')[_0x123fa6(0x109)](_0x24a2f5=>{const _0x2b24a7=_0x123fa6,_0x3c759d=_0x24a2f5[_0x2b24a7(0x118)](_0x2b24a7(0xfa));savedAnswers[_0x2b24a7(0xff)](_0x3c759d?_0x3c759d[_0x2b24a7(0x107)]:null);if(_0x3c759d)_0x3c759d[_0x2b24a7(0xfb)]=![];_0x24a2f5['classList'][_0x2b24a7(0xf1)]('ok',_0x2b24a7(0x112));const _0x8d80e3=_0x24a2f5[_0x2b24a7(0x118)](_0x2b24a7(0xfd));if(_0x8d80e3)_0x8d80e3[_0x2b24a7(0x108)]='';}),document[_0x123fa6(0xf7)](_0x123fa6(0x114))['forEach'](updateScore);}function restoreAfterPrint(){const _0x255273=_0x3b8c58;if(!savedAnswers)return;document[_0x255273(0xf7)](_0x255273(0xf0))['forEach']((_0x4ab186,_0x5ab61e)=>{const _0x5a257c=_0x255273;savedSelects[_0x5ab61e]&&(_0x4ab186[_0x5a257c(0x107)]=savedSelects[_0x5ab61e],checkMatch(_0x4ab186['closest']('.q')));}),savedSelects=null,document[_0x255273(0xf7)]('.q')[_0x255273(0x109)]((_0x3e5f01,_0x29a3e0)=>{const _0x383889=_0x255273,_0x15bcd7=savedAnswers[_0x29a3e0];if(_0x15bcd7){const _0x11201e=_0x3e5f01[_0x383889(0x118)](_0x383889(0xf6)+_0x15bcd7+'\x22]');_0x11201e&&(_0x11201e['checked']=!![],check(_0x3e5f01));}}),savedAnswers=null;}window['addEventListener'](_0x3b8c58(0xf4),preparePaperPrint),window[_0x3b8c58(0xfc)]('afterprint',()=>{const _0x20d609=_0x3b8c58;restoreAfterPrint(),delete document[_0x20d609(0xf2)][_0x20d609(0x10a)]['print'];}),document['querySelectorAll'](_0x3b8c58(0x114))[_0x3b8c58(0x109)](updateScore);</script>
+
+<!-- trial15-gate -->
+<div id="trialGate" style="display:none;position:fixed;inset:0;z-index:2147483647;background:#0c1a10;color:#fff;font-family:system-ui,sans-serif;align-items:center;justify-content:center;padding:20px;box-sizing:border-box">
+  <div style="max-width:560px;width:100%;background:#12271a;border:2px solid #c9a227;border-radius:22px;padding:38px 26px;text-align:center;box-sizing:border-box">
+    <div style="font-size:60px">🔒</div>
+    <h2 style="font-size:32px;margin:12px 0;line-height:1.7">تم الوصول إلى الحد الأقصى من الاستخدام المجاني</h2>
+    <p style="font-size:22px;line-height:1.9">للحصول على النسخة الكاملة المفتوحة تواصل مع الرقم</p>
+    <p style="font-size:32px;font-weight:900;direction:ltr;margin:6px 0">00966561309994</p>
+    <p style="font-size:24px;font-weight:800;margin:8px 0">المالك: أحمد فتحي أبو جبل</p>
+    <div style="margin-top:14px">
+      <a href="tel:+966561309994" style="display:inline-block;background:#1d7a3a;color:#fff;text-decoration:none;font-size:22px;font-weight:800;border-radius:14px;padding:12px 22px;margin:4px">📞 اتصال</a>
+      <a href="https://api.whatsapp.com/send?phone=966561309994" style="display:inline-block;background:#1d7a3a;color:#fff;text-decoration:none;font-size:22px;font-weight:800;border-radius:14px;padding:12px 22px;margin:4px">💬 واتساب</a>
+    </div>
+  </div>
+</div>
+<script>
+(function(){
+  try{
+    if(location.protocol === "file:") return;
+    var key = "trial15:" + location.host + location.pathname;
+    var n = parseInt(localStorage.getItem(key) || "0", 10) || 0;
+    n++;
+    localStorage.setItem(key, String(n));
+    if(n > 15){
+      var g = document.getElementById("trialGate");
+      if(g){ g.style.display = "flex"; }
+      document.body.style.overflow = "hidden";
+    }
+  }catch(e){}
+})();
+</script>
+</body>
+</html>
